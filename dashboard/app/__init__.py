@@ -1,0 +1,2 @@
+"""PPR Dashboard FastAPI application."""
+

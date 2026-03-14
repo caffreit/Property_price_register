@@ -1,0 +1,1620 @@
+{
+  "time_series": [
+    {
+      "month": "2010-01",
+      "count": 1131,
+      "total_value": 296867460.44,
+      "mean_price": 262482.281556145,
+      "median_price": 220263.42
+    },
+    {
+      "month": "2010-02",
+      "count": 1430,
+      "total_value": 374956563.64,
+      "mean_price": 262207.38716083916,
+      "median_price": 216000.0
+    },
+    {
+      "month": "2010-03",
+      "count": 1661,
+      "total_value": 411587421.36,
+      "mean_price": 247794.9556652619,
+      "median_price": 210000.0
+    },
+    {
+      "month": "2010-04",
+      "count": 1644,
+      "total_value": 403312083.1,
+      "mean_price": 245323.65152068128,
+      "median_price": 211453.37
+    },
+    {
+      "month": "2010-05",
+      "count": 1674,
+      "total_value": 397833682.45,
+      "mean_price": 237654.52954002388,
+      "median_price": 203436.1
+    },
+    {
+      "month": "2010-06",
+      "count": 1850,
+      "total_value": 499139766.05,
+      "mean_price": 269805.27894594596,
+      "median_price": 210000.0
+    },
+    {
+      "month": "2010-07",
+      "count": 2151,
+      "total_value": 515547222.85,
+      "mean_price": 239677.9278707578,
+      "median_price": 205000.0
+    },
+    {
+      "month": "2010-08",
+      "count": 1892,
+      "total_value": 469121198.17,
+      "mean_price": 247949.8933245243,
+      "median_price": 202504.0
+    },
+    {
+      "month": "2010-09",
+      "count": 1928,
+      "total_value": 460232292.94,
+      "mean_price": 238709.69550829876,
+      "median_price": 202549.5
+    },
+    {
+      "month": "2010-10",
+      "count": 1849,
+      "total_value": 425902428.3,
+      "mean_price": 230342.03802055167,
+      "median_price": 193000.0
+    },
+    {
+      "month": "2010-11",
+      "count": 1766,
+      "total_value": 379177981.74,
+      "mean_price": 214710.06893544734,
+      "median_price": 185022.025
+    },
+    {
+      "month": "2010-12",
+      "count": 2025,
+      "total_value": 467480305.63,
+      "mean_price": 230854.47191604937,
+      "median_price": 185000.0
+    },
+    {
+      "month": "2011-01",
+      "count": 1038,
+      "total_value": 246858109.84,
+      "mean_price": 237820.9150674374,
+      "median_price": 190000.0
+    },
+    {
+      "month": "2011-02",
+      "count": 1140,
+      "total_value": 266451178.68,
+      "mean_price": 233729.10410526316,
+      "median_price": 181354.0
+    },
+    {
+      "month": "2011-03",
+      "count": 1336,
+      "total_value": 299787892.12,
+      "mean_price": 224392.1348203593,
+      "median_price": 177570.0
+    },
+    {
+      "month": "2011-04",
+      "count": 1183,
+      "total_value": 257108747.22,
+      "mean_price": 217336.21912087913,
+      "median_price": 183655.73
+    },
+    {
+      "month": "2011-05",
+      "count": 1415,
+      "total_value": 305754845.11,
+      "mean_price": 216081.16262190815,
+      "median_price": 170000.0
+    },
+    {
+      "month": "2011-06",
+      "count": 1533,
+      "total_value": 324881096.65,
+      "mean_price": 211925.04673842137,
+      "median_price": 170000.0
+    },
+    {
+      "month": "2011-07",
+      "count": 1678,
+      "total_value": 359210008.82,
+      "mean_price": 214070.32706793802,
+      "median_price": 170000.0
+    },
+    {
+      "month": "2011-08",
+      "count": 1528,
+      "total_value": 348559157.5,
+      "mean_price": 228114.63187172776,
+      "median_price": 175000.0
+    },
+    {
+      "month": "2011-09",
+      "count": 1778,
+      "total_value": 373123647.45,
+      "mean_price": 209855.81971316086,
+      "median_price": 164000.0
+    },
+    {
+      "month": "2011-10",
+      "count": 1562,
+      "total_value": 320577057.9,
+      "mean_price": 205234.9922535211,
+      "median_price": 159746.0
+    },
+    {
+      "month": "2011-11",
+      "count": 1969,
+      "total_value": 398710320.74,
+      "mean_price": 202493.81449466734,
+      "median_price": 160000.0
+    },
+    {
+      "month": "2011-12",
+      "count": 2281,
+      "total_value": 455928522.97,
+      "mean_price": 199880.98332748795,
+      "median_price": 156387.66
+    },
+    {
+      "month": "2012-01",
+      "count": 1242,
+      "total_value": 257683287.22,
+      "mean_price": 207474.46636070852,
+      "median_price": 150000.0
+    },
+    {
+      "month": "2012-02",
+      "count": 1449,
+      "total_value": 268024207.17,
+      "mean_price": 184971.84759834368,
+      "median_price": 140000.0
+    },
+    {
+      "month": "2012-03",
+      "count": 1597,
+      "total_value": 298517614.85,
+      "mean_price": 186923.9917658109,
+      "median_price": 153000.0
+    },
+    {
+      "month": "2012-04",
+      "count": 1445,
+      "total_value": 257262613.74,
+      "mean_price": 178036.41089273358,
+      "median_price": 140000.0
+    },
+    {
+      "month": "2012-05",
+      "count": 1912,
+      "total_value": 367637769.25,
+      "mean_price": 192279.16801778242,
+      "median_price": 145000.0
+    },
+    {
+      "month": "2012-06",
+      "count": 2030,
+      "total_value": 371983806.25,
+      "mean_price": 183243.25431034484,
+      "median_price": 155000.0
+    },
+    {
+      "month": "2012-07",
+      "count": 2251,
+      "total_value": 450546720.33,
+      "mean_price": 200154.0294669036,
+      "median_price": 155000.0
+    },
+    {
+      "month": "2012-08",
+      "count": 2164,
+      "total_value": 448921180.03,
+      "mean_price": 207449.7135073937,
+      "median_price": 154184.505
+    },
+    {
+      "month": "2012-09",
+      "count": 2000,
+      "total_value": 393661843.77,
+      "mean_price": 196830.921885,
+      "median_price": 150000.0
+    },
+    {
+      "month": "2012-10",
+      "count": 2378,
+      "total_value": 437227620.96,
+      "mean_price": 183863.5916568545,
+      "median_price": 145000.0
+    },
+    {
+      "month": "2012-11",
+      "count": 3035,
+      "total_value": 585070127.98,
+      "mean_price": 192774.3420032949,
+      "median_price": 144000.0
+    },
+    {
+      "month": "2012-12",
+      "count": 3869,
+      "total_value": 774284675.45,
+      "mean_price": 200125.27150426467,
+      "median_price": 150000.0
+    },
+    {
+      "month": "2013-01",
+      "count": 1545,
+      "total_value": 268863635.17,
+      "mean_price": 174021.77033656958,
+      "median_price": 120000.0
+    },
+    {
+      "month": "2013-02",
+      "count": 1555,
+      "total_value": 299127044.41,
+      "mean_price": 192364.65878456592,
+      "median_price": 130000.0
+    },
+    {
+      "month": "2013-03",
+      "count": 1811,
+      "total_value": 390742260.51,
+      "mean_price": 215760.49724461624,
+      "median_price": 130000.0
+    },
+    {
+      "month": "2013-04",
+      "count": 1845,
+      "total_value": 351167888.1,
+      "mean_price": 190334.898699187,
+      "median_price": 132159.0
+    },
+    {
+      "month": "2013-05",
+      "count": 2225,
+      "total_value": 392041977.81,
+      "mean_price": 176198.64171235956,
+      "median_price": 130000.0
+    },
+    {
+      "month": "2013-06",
+      "count": 2230,
+      "total_value": 505192821.25,
+      "mean_price": 226543.86603139012,
+      "median_price": 136000.0
+    },
+    {
+      "month": "2013-07",
+      "count": 2821,
+      "total_value": 555119093.01,
+      "mean_price": 196780.9617192485,
+      "median_price": 142000.0
+    },
+    {
+      "month": "2013-08",
+      "count": 2536,
+      "total_value": 534944353.88,
+      "mean_price": 210940.2026340694,
+      "median_price": 150000.0
+    },
+    {
+      "month": "2013-09",
+      "count": 2685,
+      "total_value": 641670873.38,
+      "mean_price": 238983.5655046555,
+      "median_price": 145000.0
+    },
+    {
+      "month": "2013-10",
+      "count": 3019,
+      "total_value": 660725978.1,
+      "mean_price": 218855.90529976814,
+      "median_price": 146000.0
+    },
+    {
+      "month": "2013-11",
+      "count": 2945,
+      "total_value": 624134689.3,
+      "mean_price": 211930.28499151103,
+      "median_price": 145374.0
+    },
+    {
+      "month": "2013-12",
+      "count": 5002,
+      "total_value": 998651003.67,
+      "mean_price": 199650.3405977609,
+      "median_price": 132000.0
+    },
+    {
+      "month": "2014-01",
+      "count": 1939,
+      "total_value": 365167861.1,
+      "mean_price": 188327.93249097475,
+      "median_price": 130000.0
+    },
+    {
+      "month": "2014-02",
+      "count": 2304,
+      "total_value": 449921661.48,
+      "mean_price": 195278.49890625,
+      "median_price": 144750.0
+    },
+    {
+      "month": "2014-03",
+      "count": 2618,
+      "total_value": 538983792.44,
+      "mean_price": 205876.1621237586,
+      "median_price": 132000.0
+    },
+    {
+      "month": "2014-04",
+      "count": 2689,
+      "total_value": 513998755.59,
+      "mean_price": 191148.6632911863,
+      "median_price": 135100.0
+    },
+    {
+      "month": "2014-05",
+      "count": 3087,
+      "total_value": 627089366.83,
+      "mean_price": 203138.76476514418,
+      "median_price": 147000.0
+    },
+    {
+      "month": "2014-06",
+      "count": 3440,
+      "total_value": 717510854.2,
+      "mean_price": 208578.73668604653,
+      "median_price": 150000.0
+    },
+    {
+      "month": "2014-07",
+      "count": 4317,
+      "total_value": 1017269384.22,
+      "mean_price": 235642.66486448923,
+      "median_price": 150000.0
+    },
+    {
+      "month": "2014-08",
+      "count": 3437,
+      "total_value": 825461562.41,
+      "mean_price": 240169.20640384054,
+      "median_price": 160000.0
+    },
+    {
+      "month": "2014-09",
+      "count": 3791,
+      "total_value": 869018583.9,
+      "mean_price": 229232.01896597203,
+      "median_price": 165000.0
+    },
+    {
+      "month": "2014-10",
+      "count": 4746,
+      "total_value": 1141866818.7,
+      "mean_price": 240595.6213021492,
+      "median_price": 171651.0
+    },
+    {
+      "month": "2014-11",
+      "count": 3770,
+      "total_value": 819973676.91,
+      "mean_price": 217499.64904774536,
+      "median_price": 158250.0
+    },
+    {
+      "month": "2014-12",
+      "count": 7533,
+      "total_value": 1484253621.15,
+      "mean_price": 197033.53526483473,
+      "median_price": 138000.0
+    },
+    {
+      "month": "2015-01",
+      "count": 3382,
+      "total_value": 783180972.87,
+      "mean_price": 231573.3213690124,
+      "median_price": 170000.0
+    },
+    {
+      "month": "2015-02",
+      "count": 3663,
+      "total_value": 748065881.7,
+      "mean_price": 204222.18992628995,
+      "median_price": 148942.0
+    },
+    {
+      "month": "2015-03",
+      "count": 3692,
+      "total_value": 740570704.07,
+      "mean_price": 200587.94801462622,
+      "median_price": 149889.865
+    },
+    {
+      "month": "2015-04",
+      "count": 3710,
+      "total_value": 747962580.24,
+      "mean_price": 201607.1644851752,
+      "median_price": 154185.0
+    },
+    {
+      "month": "2015-05",
+      "count": 3684,
+      "total_value": 758105335.62,
+      "mean_price": 205783.2072801303,
+      "median_price": 153541.5
+    },
+    {
+      "month": "2015-06",
+      "count": 4284,
+      "total_value": 961253355.83,
+      "mean_price": 224382.20257469657,
+      "median_price": 159000.0
+    },
+    {
+      "month": "2015-07",
+      "count": 4670,
+      "total_value": 1051923954.58,
+      "mean_price": 225251.38213704497,
+      "median_price": 165000.0
+    },
+    {
+      "month": "2015-08",
+      "count": 3590,
+      "total_value": 859457090.61,
+      "mean_price": 239403.08930640668,
+      "median_price": 175000.0
+    },
+    {
+      "month": "2015-09",
+      "count": 4214,
+      "total_value": 930853553.59,
+      "mean_price": 220895.4802064547,
+      "median_price": 170000.0
+    },
+    {
+      "month": "2015-10",
+      "count": 4522,
+      "total_value": 1117750360.73,
+      "mean_price": 247180.53090004422,
+      "median_price": 170000.0
+    },
+    {
+      "month": "2015-11",
+      "count": 4112,
+      "total_value": 908438371.66,
+      "mean_price": 220923.72851653697,
+      "median_price": 167450.5
+    },
+    {
+      "month": "2015-12",
+      "count": 5641,
+      "total_value": 1213084586.49,
+      "mean_price": 215047.79054954796,
+      "median_price": 168000.0
+    },
+    {
+      "month": "2016-01",
+      "count": 2674,
+      "total_value": 693533996.1899999,
+      "mean_price": 259362.0030628272,
+      "median_price": 180000.0
+    },
+    {
+      "month": "2016-02",
+      "count": 3699,
+      "total_value": 813575429.37,
+      "mean_price": 219944.69569343067,
+      "median_price": 167117.0
+    },
+    {
+      "month": "2016-03",
+      "count": 3486,
+      "total_value": 835381175.7,
+      "mean_price": 239638.89148020654,
+      "median_price": 170000.0
+    },
+    {
+      "month": "2016-04",
+      "count": 3694,
+      "total_value": 857245650.13,
+      "mean_price": 232064.3340904169,
+      "median_price": 172000.0
+    },
+    {
+      "month": "2016-05",
+      "count": 3896,
+      "total_value": 949826133.25,
+      "mean_price": 243795.20873973306,
+      "median_price": 170000.5
+    },
+    {
+      "month": "2016-06",
+      "count": 4056,
+      "total_value": 938842944.65,
+      "mean_price": 231470.15400641024,
+      "median_price": 180000.0
+    },
+    {
+      "month": "2016-07",
+      "count": 4457,
+      "total_value": 1060882014.31,
+      "mean_price": 238026.02968588736,
+      "median_price": 187500.0
+    },
+    {
+      "month": "2016-08",
+      "count": 4071,
+      "total_value": 1044674986.69,
+      "mean_price": 256613.85082043725,
+      "median_price": 195000.0
+    },
+    {
+      "month": "2016-09",
+      "count": 4476,
+      "total_value": 1128004388.77,
+      "mean_price": 252011.7043722073,
+      "median_price": 187223.5
+    },
+    {
+      "month": "2016-10",
+      "count": 4536,
+      "total_value": 1112330645.17,
+      "mean_price": 245222.80537257498,
+      "median_price": 190000.0
+    },
+    {
+      "month": "2016-11",
+      "count": 4664,
+      "total_value": 1129804431.98,
+      "mean_price": 242239.37220840482,
+      "median_price": 194000.0
+    },
+    {
+      "month": "2016-12",
+      "count": 6225,
+      "total_value": 1650567063.43,
+      "mean_price": 265151.3354907631,
+      "median_price": 191000.0
+    },
+    {
+      "month": "2017-01",
+      "count": 3115,
+      "total_value": 805839364.17,
+      "mean_price": 258696.42509470304,
+      "median_price": 199950.0
+    },
+    {
+      "month": "2017-02",
+      "count": 3626,
+      "total_value": 902363666.94,
+      "mean_price": 248859.2572917816,
+      "median_price": 202000.0
+    },
+    {
+      "month": "2017-03",
+      "count": 4340,
+      "total_value": 1158474861.49,
+      "mean_price": 266929.6915875576,
+      "median_price": 196737.7
+    },
+    {
+      "month": "2017-04",
+      "count": 3744,
+      "total_value": 948804117.82,
+      "mean_price": 253419.9032638889,
+      "median_price": 200000.0
+    },
+    {
+      "month": "2017-05",
+      "count": 4230,
+      "total_value": 1052003618.7,
+      "mean_price": 248700.6190780142,
+      "median_price": 197500.0
+    },
+    {
+      "month": "2017-06",
+      "count": 4733,
+      "total_value": 1200367548.23,
+      "mean_price": 253616.63812169872,
+      "median_price": 198237.0
+    },
+    {
+      "month": "2017-07",
+      "count": 4879,
+      "total_value": 1303931717.84,
+      "mean_price": 267253.8876491084,
+      "median_price": 211453.0
+    },
+    {
+      "month": "2017-08",
+      "count": 4741,
+      "total_value": 1280492115.98,
+      "mean_price": 270089.03522041766,
+      "median_price": 215000.0
+    },
+    {
+      "month": "2017-09",
+      "count": 4860,
+      "total_value": 1295644738.06,
+      "mean_price": 266593.5675020576,
+      "median_price": 215000.0
+    },
+    {
+      "month": "2017-10",
+      "count": 5075,
+      "total_value": 1423362169.71,
+      "mean_price": 280465.4521596059,
+      "median_price": 222000.0
+    },
+    {
+      "month": "2017-11",
+      "count": 5189,
+      "total_value": 1407555805.85,
+      "mean_price": 271257.62301984965,
+      "median_price": 219000.0
+    },
+    {
+      "month": "2017-12",
+      "count": 6486,
+      "total_value": 1838872422.88,
+      "mean_price": 283514.095417823,
+      "median_price": 220000.0
+    },
+    {
+      "month": "2018-01",
+      "count": 3365,
+      "total_value": 878036741.37,
+      "mean_price": 260932.16682615157,
+      "median_price": 214285.71
+    },
+    {
+      "month": "2018-02",
+      "count": 4043,
+      "total_value": 1140577212.52,
+      "mean_price": 282111.60339351965,
+      "median_price": 215000.0
+    },
+    {
+      "month": "2018-03",
+      "count": 4299,
+      "total_value": 1157834188.78,
+      "mean_price": 269326.398878809,
+      "median_price": 220000.0
+    },
+    {
+      "month": "2018-04",
+      "count": 3950,
+      "total_value": 1170252341.76,
+      "mean_price": 296266.41563544306,
+      "median_price": 222954.0
+    },
+    {
+      "month": "2018-05",
+      "count": 4699,
+      "total_value": 1273121176.45,
+      "mean_price": 270934.49168972124,
+      "median_price": 220000.0
+    },
+    {
+      "month": "2018-06",
+      "count": 4635,
+      "total_value": 1651182354.45,
+      "mean_price": 356242.14766990294,
+      "median_price": 226872.0
+    },
+    {
+      "month": "2018-07",
+      "count": 5240,
+      "total_value": 1669683569.28,
+      "mean_price": 318641.90253435116,
+      "median_price": 235000.0
+    },
+    {
+      "month": "2018-08",
+      "count": 4952,
+      "total_value": 1420579045.96,
+      "mean_price": 286869.7588772213,
+      "median_price": 239751.875
+    },
+    {
+      "month": "2018-09",
+      "count": 4595,
+      "total_value": 1332741968.36,
+      "mean_price": 290041.7776626768,
+      "median_price": 235000.0
+    },
+    {
+      "month": "2018-10",
+      "count": 5469,
+      "total_value": 1760790754.95,
+      "mean_price": 321958.4485189249,
+      "median_price": 230000.0
+    },
+    {
+      "month": "2018-11",
+      "count": 5602,
+      "total_value": 1523938589.06,
+      "mean_price": 272034.7356408425,
+      "median_price": 227500.0
+    },
+    {
+      "month": "2018-12",
+      "count": 6601,
+      "total_value": 1896479823.27,
+      "mean_price": 287301.89717770036,
+      "median_price": 225000.0
+    },
+    {
+      "month": "2019-01",
+      "count": 3290,
+      "total_value": 931079566.55,
+      "mean_price": 283002.9077659574,
+      "median_price": 235000.0
+    },
+    {
+      "month": "2019-02",
+      "count": 4167,
+      "total_value": 1138302965.32,
+      "mean_price": 273170.8580081593,
+      "median_price": 227500.0
+    },
+    {
+      "month": "2019-03",
+      "count": 4314,
+      "total_value": 1176205407.45,
+      "mean_price": 272648.44864394993,
+      "median_price": 233000.0
+    },
+    {
+      "month": "2019-04",
+      "count": 4564,
+      "total_value": 1381156681.62,
+      "mean_price": 302619.7812489045,
+      "median_price": 227400.0
+    },
+    {
+      "month": "2019-05",
+      "count": 4947,
+      "total_value": 1426101743.11,
+      "mean_price": 288276.0750171821,
+      "median_price": 235000.0
+    },
+    {
+      "month": "2019-06",
+      "count": 4375,
+      "total_value": 1341551465.93,
+      "mean_price": 306640.3350697143,
+      "median_price": 240000.0
+    },
+    {
+      "month": "2019-07",
+      "count": 5557,
+      "total_value": 1748554797.91,
+      "mean_price": 314658.0525301422,
+      "median_price": 239669.6
+    },
+    {
+      "month": "2019-08",
+      "count": 5073,
+      "total_value": 1743312779.21,
+      "mean_price": 343645.333966095,
+      "median_price": 239000.0
+    },
+    {
+      "month": "2019-09",
+      "count": 5102,
+      "total_value": 1514946261.04,
+      "mean_price": 296931.84261858097,
+      "median_price": 242000.0
+    },
+    {
+      "month": "2019-10",
+      "count": 5588,
+      "total_value": 1691676962.07,
+      "mean_price": 302733.88727093773,
+      "median_price": 240000.0
+    },
+    {
+      "month": "2019-11",
+      "count": 5266,
+      "total_value": 1735270765.57,
+      "mean_price": 329523.50276680593,
+      "median_price": 245000.0
+    },
+    {
+      "month": "2019-12",
+      "count": 6814,
+      "total_value": 2283064685.07,
+      "mean_price": 335054.9875359554,
+      "median_price": 230000.0
+    },
+    {
+      "month": "2020-01",
+      "count": 3561,
+      "total_value": 1062887957.29,
+      "mean_price": 298480.19019657397,
+      "median_price": 237500.0
+    },
+    {
+      "month": "2020-02",
+      "count": 3676,
+      "total_value": 1263012591.17,
+      "mean_price": 343583.4034738847,
+      "median_price": 235000.0
+    },
+    {
+      "month": "2020-03",
+      "count": 4466,
+      "total_value": 1326923114.17,
+      "mean_price": 297116.6847671294,
+      "median_price": 235000.0
+    },
+    {
+      "month": "2020-04",
+      "count": 2660,
+      "total_value": 797255426.89,
+      "mean_price": 299720.0852969925,
+      "median_price": 241000.0
+    },
+    {
+      "month": "2020-05",
+      "count": 2595,
+      "total_value": 698223516.89,
+      "mean_price": 269064.93907129095,
+      "median_price": 225000.0
+    },
+    {
+      "month": "2020-06",
+      "count": 3092,
+      "total_value": 1053184439.04,
+      "mean_price": 340615.9246571798,
+      "median_price": 235000.0
+    },
+    {
+      "month": "2020-07",
+      "count": 3691,
+      "total_value": 1433955466.09,
+      "mean_price": 388500.53267136274,
+      "median_price": 235000.0
+    },
+    {
+      "month": "2020-08",
+      "count": 2991,
+      "total_value": 862068210.96,
+      "mean_price": 288220.7325175527,
+      "median_price": 230000.0
+    },
+    {
+      "month": "2020-09",
+      "count": 4345,
+      "total_value": 1286515149.15,
+      "mean_price": 296090.94341772154,
+      "median_price": 242290.0
+    },
+    {
+      "month": "2020-10",
+      "count": 5591,
+      "total_value": 1732245776.89,
+      "mean_price": 309827.5401341442,
+      "median_price": 253303.96
+    },
+    {
+      "month": "2020-11",
+      "count": 5395,
+      "total_value": 1727646592.75,
+      "mean_price": 320231.0644578313,
+      "median_price": 250000.0
+    },
+    {
+      "month": "2020-12",
+      "count": 7487,
+      "total_value": 2488331106.58,
+      "mean_price": 332353.56038199546,
+      "median_price": 250000.0
+    },
+    {
+      "month": "2021-01",
+      "count": 3177,
+      "total_value": 1053228531.58,
+      "mean_price": 331516.69234497956,
+      "median_price": 250000.0
+    },
+    {
+      "month": "2021-02",
+      "count": 4423,
+      "total_value": 1404161511.45,
+      "mean_price": 317468.12377345696,
+      "median_price": 243000.0
+    },
+    {
+      "month": "2021-03",
+      "count": 5198,
+      "total_value": 1554543905.6,
+      "mean_price": 299065.776375529,
+      "median_price": 238000.0
+    },
+    {
+      "month": "2021-04",
+      "count": 4231,
+      "total_value": 1481929043.03,
+      "mean_price": 350255.0326234932,
+      "median_price": 240000.0
+    },
+    {
+      "month": "2021-05",
+      "count": 4198,
+      "total_value": 1294379627.26,
+      "mean_price": 308332.4505145307,
+      "median_price": 240528.6
+    },
+    {
+      "month": "2021-06",
+      "count": 4731,
+      "total_value": 1574151546.92,
+      "mean_price": 332731.25067004864,
+      "median_price": 248000.0
+    },
+    {
+      "month": "2021-07",
+      "count": 5185,
+      "total_value": 1664357123.07,
+      "mean_price": 320994.62354291225,
+      "median_price": 259000.0
+    },
+    {
+      "month": "2021-08",
+      "count": 4770,
+      "total_value": 1598783360.17,
+      "mean_price": 335174.70863102726,
+      "median_price": 265000.0
+    },
+    {
+      "month": "2021-09",
+      "count": 5361,
+      "total_value": 1968776810.67,
+      "mean_price": 367240.59143256856,
+      "median_price": 274164.09
+    },
+    {
+      "month": "2021-10",
+      "count": 5583,
+      "total_value": 1788154294.91,
+      "mean_price": 320285.56240551674,
+      "median_price": 264317.18
+    },
+    {
+      "month": "2021-11",
+      "count": 5610,
+      "total_value": 1984773069.56,
+      "mean_price": 353791.9910089126,
+      "median_price": 270000.0
+    },
+    {
+      "month": "2021-12",
+      "count": 7119,
+      "total_value": 2858487981.97,
+      "mean_price": 401529.42575783114,
+      "median_price": 270000.0
+    },
+    {
+      "month": "2022-01",
+      "count": 3651,
+      "total_value": 1219989339.14,
+      "mean_price": 334152.1060367023,
+      "median_price": 275000.0
+    },
+    {
+      "month": "2022-02",
+      "count": 4637,
+      "total_value": 1587594152.3,
+      "mean_price": 342375.27545827045,
+      "median_price": 273127.0
+    },
+    {
+      "month": "2022-03",
+      "count": 4840,
+      "total_value": 1667006397.35,
+      "mean_price": 344422.80936983466,
+      "median_price": 265000.0
+    },
+    {
+      "month": "2022-04",
+      "count": 4567,
+      "total_value": 1735326762.18,
+      "mean_price": 379970.82596452814,
+      "median_price": 272000.0
+    },
+    {
+      "month": "2022-05",
+      "count": 4760,
+      "total_value": 1754899377.73,
+      "mean_price": 368676.3398592437,
+      "median_price": 270000.0
+    },
+    {
+      "month": "2022-06",
+      "count": 5457,
+      "total_value": 1969630701.06,
+      "mean_price": 360936.54041781195,
+      "median_price": 287000.0
+    },
+    {
+      "month": "2022-07",
+      "count": 5581,
+      "total_value": 2235200014.99,
+      "mean_price": 400501.70488980465,
+      "median_price": 290000.0
+    },
+    {
+      "month": "2022-08",
+      "count": 5095,
+      "total_value": 1917790662.18,
+      "mean_price": 376406.41063395486,
+      "median_price": 295154.0
+    },
+    {
+      "month": "2022-09",
+      "count": 5755,
+      "total_value": 2318740893.79,
+      "mean_price": 402908.93028496957,
+      "median_price": 290000.0
+    },
+    {
+      "month": "2022-10",
+      "count": 5519,
+      "total_value": 2151076001.14,
+      "mean_price": 389758.2897517666,
+      "median_price": 290000.0
+    },
+    {
+      "month": "2022-11",
+      "count": 6042,
+      "total_value": 2319315392.24,
+      "mean_price": 383865.5068255544,
+      "median_price": 295000.0
+    },
+    {
+      "month": "2022-12",
+      "count": 6829,
+      "total_value": 2839206592.26,
+      "mean_price": 415757.29861766,
+      "median_price": 295000.0
+    },
+    {
+      "month": "2023-01",
+      "count": 3650,
+      "total_value": 1267247703.91,
+      "mean_price": 347191.1517561644,
+      "median_price": 290250.0
+    },
+    {
+      "month": "2023-02",
+      "count": 4331,
+      "total_value": 1859601615.33,
+      "mean_price": 429370.0335557608,
+      "median_price": 300000.0
+    },
+    {
+      "month": "2023-03",
+      "count": 5224,
+      "total_value": 2054067484.89,
+      "mean_price": 393198.21686255746,
+      "median_price": 297750.0
+    },
+    {
+      "month": "2023-04",
+      "count": 4230,
+      "total_value": 1479463387.7,
+      "mean_price": 349754.9379905437,
+      "median_price": 295000.0
+    },
+    {
+      "month": "2023-05",
+      "count": 5215,
+      "total_value": 1856781668.78,
+      "mean_price": 356046.3410891659,
+      "median_price": 300000.0
+    },
+    {
+      "month": "2023-06",
+      "count": 5475,
+      "total_value": 2078977582.27,
+      "mean_price": 379721.9328347032,
+      "median_price": 300000.0
+    },
+    {
+      "month": "2023-07",
+      "count": 5398,
+      "total_value": 2121661485.94,
+      "mean_price": 393045.84771026304,
+      "median_price": 300000.0
+    },
+    {
+      "month": "2023-08",
+      "count": 5709,
+      "total_value": 2207120310.63,
+      "mean_price": 386603.6627482922,
+      "median_price": 303965.0
+    },
+    {
+      "month": "2023-09",
+      "count": 5524,
+      "total_value": 2192739734.89,
+      "mean_price": 396947.8158743664,
+      "median_price": 307000.0
+    },
+    {
+      "month": "2023-10",
+      "count": 5627,
+      "total_value": 2203002059.57,
+      "mean_price": 391505.6085960548,
+      "median_price": 310000.0
+    },
+    {
+      "month": "2023-11",
+      "count": 5716,
+      "total_value": 2148476947.31,
+      "mean_price": 375870.7045678796,
+      "median_price": 305000.0
+    },
+    {
+      "month": "2023-12",
+      "count": 7229,
+      "total_value": 3154900023.79,
+      "mean_price": 436422.74502559134,
+      "median_price": 312775.33
+    },
+    {
+      "month": "2024-01",
+      "count": 3470,
+      "total_value": 1283973471.47,
+      "mean_price": 370021.17333429394,
+      "median_price": 310000.0
+    },
+    {
+      "month": "2024-02",
+      "count": 4199,
+      "total_value": 1680595709.95,
+      "mean_price": 400237.1302572041,
+      "median_price": 308300.0
+    },
+    {
+      "month": "2024-03",
+      "count": 4455,
+      "total_value": 1705010324.94,
+      "mean_price": 382718.366989899,
+      "median_price": 310000.0
+    },
+    {
+      "month": "2024-04",
+      "count": 4423,
+      "total_value": 1646269744.81,
+      "mean_price": 372206.58937598916,
+      "median_price": 303000.0
+    },
+    {
+      "month": "2024-05",
+      "count": 5351,
+      "total_value": 2092781277.93,
+      "mean_price": 391100.9676565128,
+      "median_price": 314317.18
+    },
+    {
+      "month": "2024-06",
+      "count": 4914,
+      "total_value": 2081558370.96,
+      "mean_price": 423597.5520879121,
+      "median_price": 329000.0
+    },
+    {
+      "month": "2024-07",
+      "count": 5761,
+      "total_value": 2307537903.51,
+      "mean_price": 400544.68035236944,
+      "median_price": 333000.0
+    },
+    {
+      "month": "2024-08",
+      "count": 4944,
+      "total_value": 1954843159.14,
+      "mean_price": 395397.0791140777,
+      "median_price": 325000.0
+    },
+    {
+      "month": "2024-09",
+      "count": 5120,
+      "total_value": 2245356547.82,
+      "mean_price": 438546.20074609376,
+      "median_price": 335000.0
+    },
+    {
+      "month": "2024-10",
+      "count": 6257,
+      "total_value": 3111912711.18,
+      "mean_price": 497349.00290554576,
+      "median_price": 348017.62
+    },
+    {
+      "month": "2024-11",
+      "count": 5672,
+      "total_value": 2613331909.39,
+      "mean_price": 460742.57922954863,
+      "median_price": 345000.0
+    },
+    {
+      "month": "2024-12",
+      "count": 6911,
+      "total_value": 3526765011.35,
+      "mean_price": 510311.82337577775,
+      "median_price": 343612.34
+    },
+    {
+      "month": "2025-01",
+      "count": 3548,
+      "total_value": 1453423759.91,
+      "mean_price": 409645.93007609923,
+      "median_price": 343284.0
+    },
+    {
+      "month": "2025-02",
+      "count": 4095,
+      "total_value": 1647685160.55,
+      "mean_price": 402365.1185714286,
+      "median_price": 334802.0
+    },
+    {
+      "month": "2025-03",
+      "count": 4499,
+      "total_value": 1916339817.76,
+      "mean_price": 425947.9479350967,
+      "median_price": 340000.0
+    },
+    {
+      "month": "2025-04",
+      "count": 4661,
+      "total_value": 2201048935.8,
+      "mean_price": 472226.76159622404,
+      "median_price": 340000.0
+    },
+    {
+      "month": "2025-05",
+      "count": 5199,
+      "total_value": 2092573908.69,
+      "mean_price": 402495.4623369879,
+      "median_price": 350000.0
+    },
+    {
+      "month": "2025-06",
+      "count": 4901,
+      "total_value": 2169422740.79,
+      "mean_price": 442648.99832483166,
+      "median_price": 355000.0
+    },
+    {
+      "month": "2025-07",
+      "count": 5797,
+      "total_value": 2423642017.07,
+      "mean_price": 418085.56444195274,
+      "median_price": 360000.0
+    },
+    {
+      "month": "2025-08",
+      "count": 4908,
+      "total_value": 2390690569.12,
+      "mean_price": 487100.7679543602,
+      "median_price": 364620.0
+    },
+    {
+      "month": "2025-09",
+      "count": 5549,
+      "total_value": 2498880393.8,
+      "mean_price": 450329.86011894036,
+      "median_price": 365000.0
+    },
+    {
+      "month": "2025-10",
+      "count": 5625,
+      "total_value": 2450555292.02,
+      "mean_price": 435654.2741368889,
+      "median_price": 360000.0
+    },
+    {
+      "month": "2025-11",
+      "count": 3001,
+      "total_value": 1424565739.35,
+      "mean_price": 474697.01411196264,
+      "median_price": 356828.0
+    }
+  ],
+  "by_county": [
+    {
+      "county": "Carlow",
+      "count": 8347,
+      "total_value": 1587464963.94,
+      "mean_price": 190183.89408649816,
+      "median_price": 165000.0
+    },
+    {
+      "county": "Cavan",
+      "count": 11277,
+      "total_value": 1717041141.78,
+      "mean_price": 152260.454179303,
+      "median_price": 130000.0
+    },
+    {
+      "county": "Clare",
+      "count": 16996,
+      "total_value": 3386322422.01,
+      "mean_price": 199242.31713403156,
+      "median_price": 165000.0
+    },
+    {
+      "county": "Cork",
+      "count": 83632,
+      "total_value": 22516189870.88,
+      "mean_price": 269229.36042280466,
+      "median_price": 233480.18
+    },
+    {
+      "county": "Donegal",
+      "count": 20188,
+      "total_value": 2896408936.07,
+      "mean_price": 143471.81177283535,
+      "median_price": 120000.0
+    },
+    {
+      "county": "Dublin",
+      "count": 237573,
+      "total_value": 115196402220.49,
+      "mean_price": 484888.44363833434,
+      "median_price": 347500.0
+    },
+    {
+      "county": "Galway",
+      "count": 36654,
+      "total_value": 9021694118.05,
+      "mean_price": 246131.23037185572,
+      "median_price": 210000.0
+    },
+    {
+      "county": "Kerry",
+      "count": 20845,
+      "total_value": 4144359615.33,
+      "mean_price": 198817.92349868073,
+      "median_price": 161000.0
+    },
+    {
+      "county": "Kildare",
+      "count": 40954,
+      "total_value": 13104033176.22,
+      "mean_price": 319969.555506666,
+      "median_price": 288000.0
+    },
+    {
+      "county": "Kilkenny",
+      "count": 12089,
+      "total_value": 2785088765.4,
+      "mean_price": 230382.06347919596,
+      "median_price": 190000.0
+    },
+    {
+      "county": "Laois",
+      "count": 12496,
+      "total_value": 2536342990.82,
+      "mean_price": 202972.39043053778,
+      "median_price": 172000.0
+    },
+    {
+      "county": "Leitrim",
+      "count": 6712,
+      "total_value": 862345513.71,
+      "mean_price": 128478.17546334922,
+      "median_price": 105250.0
+    },
+    {
+      "county": "Limerick",
+      "count": 27923,
+      "total_value": 5930960970.32,
+      "mean_price": 212404.14605593955,
+      "median_price": 180000.0
+    },
+    {
+      "county": "Longford",
+      "count": 6475,
+      "total_value": 831853246.23,
+      "mean_price": 128471.54381930502,
+      "median_price": 100000.0
+    },
+    {
+      "county": "Louth",
+      "count": 20982,
+      "total_value": 4810264630.24,
+      "mean_price": 229256.72625297873,
+      "median_price": 200000.0
+    },
+    {
+      "county": "Mayo",
+      "count": 18146,
+      "total_value": 2845925009.53,
+      "mean_price": 156834.84015926375,
+      "median_price": 133000.0
+    },
+    {
+      "county": "Meath",
+      "count": 31432,
+      "total_value": 9044040015.55,
+      "mean_price": 287733.5204743573,
+      "median_price": 263852.89
+    },
+    {
+      "county": "Monaghan",
+      "count": 5976,
+      "total_value": 998693317.94,
+      "mean_price": 167117.35574631862,
+      "median_price": 140000.0
+    },
+    {
+      "county": "Offaly",
+      "count": 9654,
+      "total_value": 1736624154.84,
+      "mean_price": 179886.48796768178,
+      "median_price": 160000.0
+    },
+    {
+      "county": "Roscommon",
+      "count": 10756,
+      "total_value": 1443891483.33,
+      "mean_price": 134240.56185663815,
+      "median_price": 110000.0
+    },
+    {
+      "county": "Sligo",
+      "count": 11070,
+      "total_value": 1828677197.49,
+      "mean_price": 165192.1587615176,
+      "median_price": 133500.0
+    },
+    {
+      "county": "Tipperary",
+      "count": 20304,
+      "total_value": 3506530920.66,
+      "mean_price": 172701.48348404255,
+      "median_price": 145000.0
+    },
+    {
+      "county": "Waterford",
+      "count": 20769,
+      "total_value": 4175537537.61,
+      "mean_price": 201046.6338104868,
+      "median_price": 170000.0
+    },
+    {
+      "county": "Westmeath",
+      "count": 14627,
+      "total_value": 2906399968.79,
+      "mean_price": 198701.0302037328,
+      "median_price": 170000.0
+    },
+    {
+      "county": "Wexford",
+      "count": 26419,
+      "total_value": 5427795646.61,
+      "mean_price": 205450.4578753927,
+      "median_price": 177500.0
+    },
+    {
+      "county": "Wicklow",
+      "count": 25488,
+      "total_value": 10176966707.45,
+      "mean_price": 399284.63227597304,
+      "median_price": 321585.9
+    }
+  ],
+  "by_property_type": [
+    {
+      "property_type": "New Dwelling house /Apartment",
+      "count": 131750,
+      "mean_price": 403014.7878126755
+    },
+    {
+      "property_type": "Second-Hand Dwelling house /Apartment",
+      "count": 625986,
+      "mean_price": 291229.6072949075
+    },
+    {
+      "property_type": "Teach/?ras?n C?naithe Nua",
+      "count": 1,
+      "mean_price": 115045.0
+    },
+    {
+      "property_type": "Teach/\u00c1ras\u00e1n C\u00f3naithe Ath\u00e1imhe",
+      "count": 44,
+      "mean_price": 321006.69295454543
+    },
+    {
+      "property_type": "Teach/\u00c1ras\u00e1n C\u00f3naithe Nua",
+      "count": 3,
+      "mean_price": 253318.45666666667
+    }
+  ],
+  "price_distribution": {
+    "p5": 50000.0,
+    "p10": 75000.0,
+    "p25": 140000.0,
+    "p50": 237000.0,
+    "p75": 355000.0,
+    "p90": 518500.0,
+    "p95": 685000.0,
+    "p99": 1395000.0
+  },
+  "summary": {
+    "total_sales": 757784,
+    "total_value": 235417854541.29,
+    "mean_price": 310666.17207712226,
+    "median_price": 237000.0,
+    "min_price": 5001.0,
+    "max_price": 387665198.0,
+    "date_range": {
+      "start": "2010-01-01",
+      "end": "2025-11-28"
+    },
+    "years": [
+      2010,
+      2011,
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "counties": [
+      "Carlow",
+      "Cavan",
+      "Clare",
+      "Cork",
+      "Donegal",
+      "Dublin",
+      "Galway",
+      "Kerry",
+      "Kildare",
+      "Kilkenny",
+      "Laois",
+      "Leitrim",
+      "Limerick",
+      "Longford",
+      "Louth",
+      "Mayo",
+      "Meath",
+      "Monaghan",
+      "Offaly",
+      "Roscommon",
+      "Sligo",
+      "Tipperary",
+      "Waterford",
+      "Westmeath",
+      "Wexford",
+      "Wicklow"
+    ]
+  }
+}

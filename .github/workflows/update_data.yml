@@ -1,0 +1,111 @@
+name: Update PPR Data
+
+on:
+  # Run on the 1st of each month at midnight UTC
+  schedule:
+    - cron: '0 0 1 * *'
+  
+  # Allow manual trigger
+  workflow_dispatch:
+    inputs:
+      skip_geocoding:
+        description: 'Skip geocoding (use cached data only)'
+        required: false
+        type: boolean
+        default: false
+      year:
+        description: 'Year to process for map (default: current year)'
+        required: false
+        type: string
+        default: ''
+
+jobs:
+  update-data:
+    runs-on: ubuntu-latest
+    
+    permissions:
+      contents: write
+    
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+      
+      - name: Install dependencies
+        run: |
+          pip install --upgrade pip
+          pip install pandas numpy pyarrow requests
+      
+      - name: Download fresh PPR data
+        run: |
+          cd dashboard
+          python -c "from data_pipeline import fetch_ppr_data; fetch_ppr_data()"
+      
+      - name: Process data
+        run: |
+          cd dashboard
+          YEAR_ARG=""
+          if [ -n "${{ github.event.inputs.year }}" ]; then
+            YEAR_ARG="--year ${{ github.event.inputs.year }}"
+          fi
+          
+          SKIP_ARG=""
+          if [ "${{ github.event.inputs.skip_geocoding }}" == "true" ]; then
+            SKIP_ARG="--skip-geocoding"
+          fi
+          
+          python -m data_pipeline.process $YEAR_ARG $SKIP_ARG
+        env:
+          PYTHONPATH: ${{ github.workspace }}/dashboard
+      
+      - name: Commit and push changes
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          
+          # Add data files
+          git add dashboard/data/*.json dashboard/data/*.parquet
+          
+          # Check if there are changes
+          if git diff --staged --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "chore: Update PPR data $(date +'%Y-%m-%d')"
+            git push
+          fi
+      
+      - name: Summary
+        run: |
+          echo "## Data Update Summary" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          
+          if [ -f dashboard/data/stats.json ]; then
+            echo "### Statistics" >> $GITHUB_STEP_SUMMARY
+            python -c "
+          import json
+          with open('dashboard/data/stats.json') as f:
+              stats = json.load(f)
+          summary = stats.get('summary', {})
+          print(f\"- Total Sales: {summary.get('total_sales', 'N/A'):,}\")
+          print(f\"- Date Range: {summary.get('date_range', {}).get('start', 'N/A')} to {summary.get('date_range', {}).get('end', 'N/A')}\")
+          print(f\"- Counties: {len(summary.get('counties', []))}\")
+          " >> $GITHUB_STEP_SUMMARY
+          fi
+          
+          if [ -f dashboard/data/map_markers.json ]; then
+            MARKERS=$(python -c "import json; print(len(json.load(open('dashboard/data/map_markers.json'))))")
+            echo "- Map Markers: $MARKERS" >> $GITHUB_STEP_SUMMARY
+          fi
+          
+          if [ -f dashboard/data/eircode_cache.json ]; then
+            CACHED=$(python -c "import json; print(len(json.load(open('dashboard/data/eircode_cache.json'))))")
+            echo "- Cached Eircodes: $CACHED" >> $GITHUB_STEP_SUMMARY
+          fi
+
