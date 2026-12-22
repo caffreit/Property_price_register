@@ -15,6 +15,9 @@ PPR-ALL/PPR-ALL.csv
 eircodes.csv
 geo_cache/
 plots/ireland_map/chunks/
+plots/ireland_map/hex/
+plots/ireland_map/tiles/
+plots/ireland_map/all_points_cloud.js
 
 # Jupyter
 .ipynb_checkpoints/

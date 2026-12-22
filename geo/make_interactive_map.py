@@ -245,7 +245,7 @@ def build_interactive_map(
     <div class="btn-group" id="basemap-btns">
       <button class="btn active" data-bm="dark">Dark</button>
       <button class="btn" data-bm="light">Light</button>
-      <button class="btn" data-bm="osm">OSM</button>
+      <button class="btn" data-bm="streets">Streets</button>
     </div>
   </div>
 </div>
@@ -304,8 +304,8 @@ const basemaps = {{
       maxZoom: 16, opacity: 0.85,
     }}),
   ]),
-  osm: L.tileLayer('https://tile.openstreetmap.org/{{z}}/{{x}}/{{y}}.png', {{
-    attribution: '&copy; OpenStreetMap contributors', maxZoom: 19,
+  streets: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{{z}}/{{y}}/{{x}}', {{
+    attribution: '&copy; Esri', maxNativeZoom: 18, maxZoom: 19,
   }}),
 }};
 let activeBasemap = basemaps.dark.addTo(map);
