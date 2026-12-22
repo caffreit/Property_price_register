@@ -14,6 +14,7 @@ venv/
 PPR-ALL/PPR-ALL.csv
 eircodes.csv
 geo_cache/
+plots/ireland_map/chunks/
 
 # Jupyter
 .ipynb_checkpoints/

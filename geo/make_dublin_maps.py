@@ -79,22 +79,31 @@ def _fmt_euro(val: float, _pos=None) -> str:
     return f"€{int(round(val / 1_000))}k"
 
 
-def _add_labels(ax, labels: list[tuple[str, float, float]], fontsize: int = 8.5):
-    halo = [pe.withStroke(linewidth=2.6, foreground="#0b0f17", alpha=0.92)]
+def _regular_hex_gridsize(nx: int, xmin: float, xmax: float, ymin: float, ymax: float) -> tuple[int, int]:
+    """Compute matplotlib hexbin (nx, ny) so hexagons are geometrically regular (1:1 aspect) in data coords."""
+    ny = max(1, int(round(nx * (ymax - ymin) / (xmax - xmin) / math.sqrt(3.0))))
+    return (nx, ny)
+
+
+def _add_labels(ax, labels: list[tuple[str, float, float]], fontsize: float = 8.2):
+    """Clean editorial labels: muted warm off-white, regular weight, crisp dot + soft subtle shadow (no meme stroke)."""
+    shadow = [pe.SimplePatchShadow(offset=(0.8, -0.8), shadow_rgbFace="#05080f", alpha=0.65), pe.Normal()]
     xmin, xmax = ax.get_xlim()
     ymin, ymax = ax.get_ylim()
+    y_off = (ymax - ymin) * 0.012
     for name, lat, lon in labels:
         x, y = latlon_to_mercator(np.array([lat]), np.array([lon]))
         x, y = float(x[0]), float(y[0])
         if xmin <= x <= xmax and ymin <= y <= ymax:
+            ax.scatter([x], [y], s=10, color="#e2e8f0", edgecolor="#0b0f17", linewidth=0.5, alpha=0.85, zorder=9)
             ax.text(
-                x, y, name,
-                color="#f1f5f9",
+                x, y + y_off, name,
+                color="#e8edf3",
                 fontsize=fontsize,
-                fontweight="bold",
+                fontweight="medium",
                 ha="center",
-                va="center",
-                path_effects=halo,
+                va="bottom",
+                path_effects=shadow,
                 zorder=10,
             )
 
@@ -137,12 +146,12 @@ def make_hex_map(df: pd.DataFrame, out_path: Path = PLOTS_DIR / "dublin_2024_202
     hb1 = ax1.hexbin(
         df["mx"], df["my"], C=df["Price"],
         reduce_C_function=np.median,
-        gridsize=42,
+        gridsize=_regular_hex_gridsize(36, float(c_xmin[0]), float(c_xmax[0]), float(c_ymin[0]), float(c_ymax[0])),
         extent=(float(c_xmin[0]), float(c_xmax[0]), float(c_ymin[0]), float(c_ymax[0])),
         mincnt=3,
         cmap=cmap,
         norm=norm,
-        alpha=0.84,
+        alpha=0.86,
         edgecolors="#0b0f17",
         linewidths=0.35,
         zorder=5,
@@ -168,7 +177,7 @@ def make_hex_map(df: pd.DataFrame, out_path: Path = PLOTS_DIR / "dublin_2024_202
     hb2 = ax2.hexbin(
         sub["mx"], sub["my"], C=sub["Price"],
         reduce_C_function=np.median,
-        gridsize=52,
+        gridsize=_regular_hex_gridsize(48, float(z_xmin[0]), float(z_xmax[0]), float(z_ymin[0]), float(z_ymax[0])),
         extent=(float(z_xmin[0]), float(z_xmax[0]), float(z_ymin[0]), float(z_ymax[0])),
         mincnt=3,
         cmap=cmap,

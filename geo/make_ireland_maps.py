@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 from pathlib import Path
 
 import contextily as ctx
@@ -59,15 +60,21 @@ def _draw_county_borders(ax, counties_df: pd.DataFrame, color: str = "#94a3b8", 
             ax.plot(mx, my, color=color, linewidth=lw, alpha=alpha, zorder=8)
 
 
-def _add_city_labels(ax, fontsize: float = 8.2):
-    halo = [pe.withStroke(linewidth=2.4, foreground="#0b0f17", alpha=0.92)]
+def _regular_hex_gridsize(nx: int, xmin: float, xmax: float, ymin: float, ymax: float) -> tuple[int, int]:
+    """Compute matplotlib hexbin (nx, ny) so hexagons are geometrically regular (1:1 aspect)."""
+    ny = max(1, int(round(nx * (ymax - ymin) / (xmax - xmin) / math.sqrt(3.0))))
+    return (nx, ny)
+
+
+def _add_city_labels(ax, fontsize: float = 7.8):
+    shadow = [pe.SimplePatchShadow(offset=(0.7, -0.7), shadow_rgbFace="#05080f", alpha=0.65), pe.Normal()]
     for name, lat, lon in IRELAND_CITIES:
         x, y = latlon_to_mercator(np.array([lat]), np.array([lon]))
-        ax.scatter(x, y, s=12, color="#ffffff", edgecolor="#0b0f17", linewidth=0.6, zorder=10)
+        ax.scatter(x, y, s=11, color="#e8edf3", edgecolor="#0b0f17", linewidth=0.5, alpha=0.9, zorder=10)
         ax.text(
-            float(x[0]), float(y[0]) + 7500, name,
-            color="#f8fafc", fontsize=fontsize, fontweight="bold",
-            ha="center", va="bottom", path_effects=halo, zorder=11,
+            float(x[0]), float(y[0]) + 8500, name,
+            color="#e8edf3", fontsize=fontsize, fontweight="medium",
+            ha="center", va="bottom", path_effects=shadow, zorder=11,
         )
 
 
@@ -118,14 +125,14 @@ def make_ireland_current_map(
     hb = ax1.hexbin(
         df["mx"], df["my"], C=df["Price"],
         reduce_C_function=np.median,
-        gridsize=64,
+        gridsize=_regular_hex_gridsize(48, xmin, xmax, ymin, ymax),
         extent=(xmin, xmax, ymin, ymax),
         mincnt=3,
         cmap="inferno",
         norm=norm,
         alpha=0.86,
         edgecolors="#0b0f17",
-        linewidths=0.25,
+        linewidths=0.3,
         zorder=5,
     )
     _draw_county_borders(ax1, counties_df)
