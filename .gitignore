@@ -13,6 +13,7 @@ venv/
 # Large data files (exceed GitHub limits)
 PPR-ALL/PPR-ALL.csv
 eircodes.csv
+geo_cache/
 
 # Jupyter
 .ipynb_checkpoints/
