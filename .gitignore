@@ -27,3 +27,9 @@ plots/ireland_map/all_points_cloud.js
 .vscode/
 *.swp
 *.swo
+
+# Personal, not for publishing
+private/
+
+# Generated data for the budget map
+plots/budget_map/data/
