@@ -51,7 +51,7 @@ def main(out):
     shore = np.clip(edge / 750, 0, 1); shore = np.sin(shore * np.pi / 2)
     h = np.maximum(price - FLOOR, 0) * cover * (0.12 + 0.88 * shore) * land
     h = gaussian_filter(h, 2.2) * land
-    col = ramp(np.maximum(price, FLOOR)); base = rgb("#F1F1EC")
+    col = ramp(np.maximum(price, FLOOR)); base = rgb("#D9D3C6")
     a = np.clip(cover * 1.5, 0, 1)[..., None]
     alb = base * (1 - a) + col * a
     # A thin contour every EUR 100k makes it read as a real map.
