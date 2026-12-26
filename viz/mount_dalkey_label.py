@@ -10,8 +10,8 @@ from PIL import Image, ImageDraw
 from viz.style import ROOT, font, rgb
 from viz.warm import INK, MUTED, PAPER
 
-TITLES = {"mount_dalkey": ("Mount Dalkey", "Dublin, if house prices were hills. Howth is a hair taller."),
-          "mount_eadair": ("Mount Éadair", "Dublin, if house prices were hills. Howth, or Binn Éadair, is the highest.")}
+TITLES = {"mount_dalkey": ("Mount Dalkey", "Dublin, if house prices were hills. Foxrock and Howth are a hair taller."),
+          "mount_eadair": ("Mount Éadair", "Dublin, if house prices were hills. Howth and Foxrock tie for the top.")}
 
 SHOW = {"Dalkey": 300, "Howth": 280, "Malahide": 230, "Foxrock": 260, "Ballsbridge": 205, "Clontarf": 55, "Castleknock": 230,
         "Tallaght": 220, "Finglas": 330, "Rathgar": 470, "City centre": 22}

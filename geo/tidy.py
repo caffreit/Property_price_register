@@ -113,6 +113,19 @@ LEVEL_OF = {"planning_eircode": "house", "planning_address": "house", "osm_addre
             "neighbour_v2": "neighbour", "estate_v2": "estate", "townland_centroid": "townland", "locality_centroid": "town"}
 
 
+# Estates missing from OpenStreetMap whose name also belongs to a mapped estate elsewhere: (county, address pattern, lat, lng, label)
+BY_HAND = [("Wicklow", r"(?=.*(?:MIZEN|MIZZEN|TUSKAR|FASTNET|ARKLOW))(?=.*MARIN[AE])", 52.7965, -6.1466, "ARKLOW MARINA VILLAGE")]
+
+
+def by_hand(d: pd.DataFrame) -> pd.DataFrame:
+    for county, pat, la, ln, label in BY_HAND:
+        m = (d.County == county) & d.Address.str.upper().str.contains(pat, na=False) & (d.geo_level != "house")
+        d.loc[m, ["lat", "lng"]] = la, ln
+        d.loc[m, ["geo_precision", "geo_level", "matched_label", "geo_source"]] = "estate_v2", "estate", label, "tidy_v3"
+        print(f"by hand: {label} {m.sum()}")
+    return d
+
+
 def run(d: pd.DataFrame, hide=None):
     """hide: Eircodes whose own records must not be used (for testing)."""
     u, emap = load_sales(d)
@@ -182,7 +195,7 @@ def main():
     d = pd.read_parquet(OUT)
     if (d.geo_source == "tidy_v3").any():
         raise SystemExit("Already tidied. Run geo.refine first to start again.")
-    before = d.geo_level.value_counts(); n = run(d); n.to_parquet(OUT, index=False)
+    before = d.geo_level.value_counts(); n = by_hand(run(d)); n.to_parquet(OUT, index=False)
     print(pd.DataFrame({"before": before, "after": n.geo_level.value_counts()}).assign(pct=lambda x: (x.after / len(n) * 100).round(1)).to_string())
 
 

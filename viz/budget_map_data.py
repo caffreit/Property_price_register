@@ -13,6 +13,7 @@ import numpy as np
 import pandas as pd
 
 from geo.properties import load
+from viz.estates import find
 from viz.style import ROOT
 
 OUT = ROOT / "plots/budget_map/data"
@@ -97,10 +98,12 @@ def main():
     shutil.rmtree(OUT, ignore_errors=True); (OUT / "h").mkdir(parents=True)
     mx, my = merc(best.lat.to_numpy(), best.lng.to_numpy())
     cnt = s.groupby("h").size().reindex(best.h).to_numpy()
+    raw = d.drop_duplicates("h")                                   # first sale of each home; fan-out never decides what an estate is
+    born = raw.set_index("h").is_new.reindex(best.h).to_numpy(bool)
     month = ((s.year - 2010) * 12 + s.month - 1).to_numpy()
     size = pack("cloud", ((mx - CX) / UNIT).round().astype("<i4"), ((my - CY) / UNIT).round().astype("<i4"),
                 np.minimum(s.paid.to_numpy() / 1000, 65535).round().astype("<u2"), month.astype("u1"),
-                best.lev.to_numpy().astype("u1"), np.minimum(cnt, 255).astype("u1"), best.County.map(counties.index).to_numpy().astype("u1"))
+                (best.lev.to_numpy() + 8 * born).astype("u1"), np.minimum(cnt, 255).astype("u1"), best.County.map(counties.index).to_numpy().astype("u1"))
     tot = 0
     addr = d.sort_values("date_of_sale").drop_duplicates("h", keep="last").set_index("h").Address.to_dict()
     ecs = d[d.ec_final != ""].drop_duplicates("h").set_index("h").ec_final.to_dict()
@@ -116,11 +119,12 @@ def main():
         buf[h][2].append([dt, pa, int(f) | int(nw) << 1 | int(pa != pr) << 2])
     flush()
     P = places(s, counties)
+    E = [{k: e[k] for k in ("n", "w", "e", "c", "k", "y", "b", "la", "ln", "box", "by")} for e in find(raw)]
     nat = s.groupby("year").paid.median().div(1000).round().astype(int).tolist()
-    meta = dict(H=len(best), S=len(s), cx=CX, cy=CY, unit=UNIT, chunk=CHUNK, counties=counties, nat=nat, places=P, last=int(month.max()),
+    meta = dict(H=len(best), S=len(s), cx=CX, cy=CY, unit=UNIT, chunk=CHUNK, counties=counties, nat=nat, places=P, estates=E, last=int(month.max()),
                 bounds={c: [round(float(v), 3) for v in (g.lng.quantile(.01), g.lat.quantile(.01), g.lng.quantile(.99), g.lat.quantile(.99))] for c, g in best.groupby("County")})
     (OUT / "meta.js").write_text("window.META=" + json.dumps(meta, separators=(",", ":"), ensure_ascii=False) + ";")
-    print(f"{len(best):,} homes, {len(s):,} ordinary sales; cloud {size/1e6:.1f} MB; {cur+1} address files {tot/1e6:.0f} MB; {len(P)} places")
+    print(f"{len(best):,} homes, {len(s):,} ordinary sales; cloud {size/1e6:.1f} MB; {cur+1} address files {tot/1e6:.0f} MB; {len(P)} places, {len(E)} new estates")
     print("sold more than once:", int((cnt > 1).sum()), "| levels", np.bincount(best.lev).tolist())
     for n in ("Dalkey", "Ranelagh", "Letterkenny", "Athlone"):
         p = next(q for q in P if q["n"] == n); print(n, p["m"], p["g"], "->", [P[t]["n"] for t in p["t"]])
