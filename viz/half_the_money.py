@@ -36,7 +36,7 @@ def main():
     T(174 + s + 40, 1360 + s / 2 - 34, "All of the yellow,", 54, 500, an="lm"); T(174 + s + 40, 1360 + s / 2 + 34, "in one square", 54, 500, an="lm")
     T(170, 3500, f"€{g.sum()/1e9:.0f} billion across {len(d):,} full-price sales, counted in 1 km squares, the biggest-spending first.", 50, 500)
     T(170, 3575, f"{(total-len(d))/total:.1%} of sales couldn't be placed and are left out. Northern Ireland has its own register.", 44, fill=MUTED)
-    T(170, 3638, "Source: Property Price Register to November 2025; relief from Copernicus DEM.", 44, fill=MUTED)
+    T(170, 3638, "Property Price Register to November 2025; OpenStreetMap, planning register, National Building Control Office; relief: Copernicus.", 44, fill=MUTED)
     save(im, "half_the_money")
 
 

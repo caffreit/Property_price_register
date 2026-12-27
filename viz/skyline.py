@@ -57,7 +57,7 @@ def poster(key, d):
     y = ground + 34; pts = [x0 + step * (i + .5) for i in range(len(rows))]
     for a, b in zip(pts, pts[1:]):
         dr.line([((a + 11) * Q, y * Q), ((b - 11) * Q, y * Q)], fill=colour, width=7 * Q)
-    T(146, H - 72, "Middle price of full-price sales, 2024 to November 2025, VAT added to new builds. Property Price Register; stops from OpenStreetMap.", 34, fill=MUTED)
+    T(146, H - 72, "Middle price of full-price sales, 2024 to November 2025, VAT added to new builds. Property Price Register; OpenStreetMap, planning register, National Building Control Office.", 34, fill=MUTED)
     im = im.resize((W, H), Image.Resampling.LANCZOS); im.save(OUT / f"skyline_{key}.png"); print("saved", key, hi, lo)
 
 

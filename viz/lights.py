@@ -37,7 +37,7 @@ def main():
     T(160, 110, "Homes, sold", 270, 800, True, PALE); T(170, 440, "Every home sale since 2010 is one light.", 84, 500, fill=PALE); T(170, 545, "There's no map underneath.", 84, 500, fill=PALE)
     T(170, 3500, "Orange lights sold for less than usual that year, white for more.", 50, 500, fill=PALE)
     T(170, 3575, f"{n:,} full-price sales. Rural ones can be a few hundred metres out. Northern Ireland has its own register.", 44, fill=DIM)
-    T(170, 3638, "Source: Property Price Register to November 2025.", 44, fill=DIM); save(im, "lights_ireland")
+    T(170, 3638, "Property Price Register to November 2025; locations: OpenStreetMap, planning register, National Building Control Office.", 44, fill=DIM); save(im, "lights_ireland")
     d = d[d.geo_level.isin(["house", "neighbour", "street", "estate"])]
     dub = d[d.County == "Dublin"].groupby("year").paid.median(); d = d.assign(rel=d.paid / d.year.map(dub))
     px, n = glow(d, 704_000, 752_500, 27_500, 1.7, [(12, .35)], 4)
@@ -47,7 +47,7 @@ def main():
     T(160, 110, "Dublin, sold", 270, 800, True, PALE); T(170, 440, "Every home sale since 2010 is one light. There's no map underneath.", 76, 500, fill=PALE)
     T(170, 3500, "Orange lights sold for less than usual for Dublin that year, white for more.", 50, 500, fill=PALE)
     T(170, 3575, f"{n:,} full-price sales. Where only the street is known, its sales share one brighter light.", 44, fill=DIM)
-    T(170, 3638, "Source: Property Price Register to November 2025; locations from OpenStreetMap and planning data.", 44, fill=DIM); save(im, "lights_dublin")
+    T(170, 3638, "Property Price Register to November 2025; locations: OpenStreetMap, planning register, National Building Control Office.", 44, fill=DIM); save(im, "lights_dublin")
 
 
 if __name__ == "__main__":

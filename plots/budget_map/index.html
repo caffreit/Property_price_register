@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400..700&display=swap">
 <style>
-:root{--paper:#E8EBE9;--ink:#1B2A30;--muted:#4C5F64;--line:#B9C4C3;--deep:#0B5C70;--sea:#D0DCDE;--plum:#872368}
+:root{--paper:#FAF7F1;--ink:#1C1B18;--muted:#625E55;--line:#CFC8BA;--deep:#A3243F;--sea:#FAF7F1;--plum:#872368}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--sea);color:var(--ink);font:400 16px/1.4 "Instrument Sans",system-ui,sans-serif}
 #map{position:absolute;inset:0}
@@ -25,25 +25,25 @@ h1{font:750 46px/1.04 "Bricolage Grotesque",sans-serif;letter-spacing:-.022em;ma
 input[type=range]{-webkit-appearance:none;appearance:none;height:32px;background:none;margin:0;cursor:pointer;touch-action:none}
 input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:var(--track,var(--line))}
 input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:var(--track,var(--line))}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-11px;border-radius:50%;background:var(--ink);border:4px solid var(--paper);box-shadow:0 1px 5px #1b2a3055}
-input[type=range]::-moz-range-thumb{width:23px;height:23px;border-radius:50%;background:var(--ink);border:4px solid var(--paper);box-shadow:0 1px 5px #1b2a3055}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-11px;border-radius:50%;background:var(--ink);border:4px solid var(--paper);box-shadow:0 1px 5px #3a2f1c55}
+input[type=range]::-moz-range-thumb{width:23px;height:23px;border-radius:50%;background:var(--ink);border:4px solid var(--paper);box-shadow:0 1px 5px #3a2f1c55}
 #answer{font-size:19px;line-height:1.42;height:4.26em;margin:0;white-space:nowrap;font-variant-numeric:tabular-nums;text-shadow:0 0 10px var(--sea),0 0 4px var(--sea)}
 #answer b{font-weight:650}#answer>span{display:block}#answer .r{display:grid;grid-template-columns:4.6em 6.2em auto;justify-content:start;justify-items:start}
 #answer button{background:none;border:0;padding:0;font-weight:650;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;text-decoration-color:var(--deep)}
 
-#ask::before{content:"";position:absolute;inset:-28px -26px -22px -32px;background:var(--paper);border-radius:0 0 26px 0;opacity:0;transition:opacity .35s;z-index:-1;box-shadow:0 8px 30px #1b2a3026}
+#ask::before{content:"";position:absolute;inset:-28px -26px -22px -32px;background:var(--paper);border-radius:0 0 26px 0;opacity:0;transition:opacity .35s;z-index:-1;box-shadow:0 8px 30px #3a2f1c26}
 #time::before{content:"";position:absolute;inset:-14px -32px -20px;background:var(--paper);opacity:0;transition:opacity .35s;z-index:-1}
 #ask,#time{z-index:1}.in #ask::before,.in #time::before{opacity:.96}.in #key{background:var(--paper);padding:10px 12px;border-radius:14px;margin-right:-6px}
 #find{z-index:2;position:absolute;right:20px;top:20px;width:280px}
 #q{width:100%;height:46px;padding:0 16px;border-radius:23px;border:1.5px solid var(--ink);background:var(--paper)}
 #q::placeholder{color:var(--muted)}
-#hits{list-style:none;margin:6px 0 0;padding:6px;background:var(--paper);border-radius:14px;box-shadow:0 6px 24px #1b2a3030}
+#hits{list-style:none;margin:6px 0 0;padding:6px;background:var(--paper);border-radius:14px;box-shadow:0 6px 24px #3a2f1c30}
 #hits[hidden]{display:none}
 #hits button{display:flex;justify-content:space-between;width:100%;padding:9px 10px;border:0;background:none;border-radius:8px;text-align:left}
-#hits button:hover,#hits button.on{background:#D3DCDA}
+#hits button:hover,#hits button.on{background:#EFE8D8}
 #hits span{color:var(--muted)}
 #tools{display:flex;gap:8px;margin-top:10px;justify-content:flex-end}
-.tool{height:42px;padding:0 16px;border-radius:21px;border:1.5px solid var(--ink);background:var(--paper);font-weight:600}
+.tool{height:42px;padding:0 13px;white-space:nowrap;border-radius:21px;border:1.5px solid var(--ink);background:var(--paper);font-weight:600}
 .tool:hover{background:#fff}.tool[aria-pressed=true]{background:var(--ink);color:var(--paper)}
 
 #time{position:absolute;left:32px;right:32px;bottom:20px;height:112px;display:flex;gap:16px;align-items:flex-end}
@@ -60,7 +60,7 @@ input[type=range]::-moz-range-thumb{width:23px;height:23px;border-radius:50%;bac
 #key div[hidden]{display:none}#key i{display:inline-block;width:12px;height:12px;border-radius:50%}
 #ramp{width:150px;height:8px;border-radius:4px}
 
-#card{position:absolute;right:20px;top:128px;width:330px;max-height:calc(100% - 290px);overflow:auto;background:var(--paper);border-radius:6px 22px 22px 22px;padding:20px 22px 22px;box-shadow:0 10px 36px #1b2a3038}
+#card{position:absolute;right:20px;top:128px;width:330px;max-height:calc(100% - 290px);overflow:auto;background:var(--paper);border-radius:6px 22px 22px 22px;padding:20px 22px 22px;box-shadow:0 10px 36px #3a2f1c38}
 #card[hidden],#lens[hidden],#lensinfo[hidden]{display:none}
 #card h2{font:700 25px/1.12 "Bricolage Grotesque",sans-serif;letter-spacing:-.01em;margin:0 32px 4px 0}
 #card p{margin:0 0 10px;color:var(--muted)}#card p.big{color:var(--ink);font-size:18px;line-height:1.35}
@@ -70,12 +70,12 @@ input[type=range]::-moz-range-thumb{width:23px;height:23px;border-radius:50%;bac
 .twins{display:flex;flex-wrap:wrap;gap:7px}.twins button{border:1.5px solid var(--ink);background:none;border-radius:18px;padding:6px 12px}.twins button:hover{background:#fff}
 #card svg{display:block;width:100%;height:84px;margin:8px 0 12px;overflow:visible}#card svg text{font:500 12px "Instrument Sans";fill:var(--ink)}
 
-#lens{position:absolute;width:190px;height:190px;margin:-95px 0 0 -95px;border-radius:50%;border:4px solid var(--ink);pointer-events:none;box-shadow:0 0 0 3px #ffffffb0,0 8px 30px #1b2a3040}
+#lens{position:absolute;width:190px;height:190px;margin:-95px 0 0 -95px;border-radius:50%;border:4px solid var(--ink);pointer-events:none;box-shadow:0 0 0 3px #ffffffb0,0 8px 30px #3a2f1c40}
 #lensinfo{position:absolute;transform:translate(-50%,0);width:250px;text-align:center;pointer-events:none;background:var(--ink);color:var(--paper);border-radius:16px;padding:9px 12px 10px;font-size:14px}
 #lensinfo b{display:block;font:700 25px/1.1 "Bricolage Grotesque",sans-serif}
 #load{position:absolute;inset:0;display:grid;place-items:center;background:var(--sea);font:650 22px "Bricolage Grotesque",sans-serif;transition:opacity .5s;text-align:center;padding:30px}
 #load.off{opacity:0;pointer-events:none}
-.maplibregl-ctrl-attrib{font-size:11px!important;background:#e8ebe9b0!important}
+.maplibregl-ctrl-attrib{font-size:11px!important;background:#faf7f1b0!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
 @media (max-width:760px){
@@ -86,6 +86,7 @@ input[type=range]::-moz-range-thumb{width:23px;height:23px;border-radius:50%;bac
  #time{left:16px;right:16px;bottom:calc(20px + env(safe-area-inset-bottom));height:84px;gap:12px}#play{width:48px;height:48px;margin-bottom:20px}
  #ask::before{inset:-40px -16px -10px;border-radius:0 0 22px 22px}#time::before{inset:-10px -16px -40px}#key{display:none}
  #card{left:0;right:0;top:auto;bottom:0;width:auto;max-height:58%;border-radius:22px 22px 0 0;padding-bottom:calc(24px + env(safe-area-inset-bottom));z-index:3}
+ body:has(#card:not([hidden])) #find{visibility:hidden}
 }
 </style>
 </head>
@@ -101,7 +102,7 @@ input[type=range]::-moz-range-thumb{width:23px;height:23px;border-radius:50%;bac
   <ul id="hits" hidden></ul>
   <div id="tools"><button class="tool" id="lensbtn" aria-pressed="false">Price lens</button><button class="tool" id="surprise">Surprise me</button></div>
 </section>
-<div id="key"><div id="kb" hidden>Sold as a new build <i style="background:#E39400"></i></div><div id="kg" hidden>Other home sold <i style="background:#6B7D82"></i></div><div>In budget <canvas id="ramp" width="150" height="8"></canvas></div><div id="rlab"></div><div id="ko">Over budget <i style="background:#75858A"></i></div><div id="ky">Sold in another year <i style="background:#B3BFBF"></i></div><div id="k2" hidden>Exact home <i style="background:#1D6D87"></i></div><div id="k3" hidden>On this street <i style="border:3px solid #1D6D87"></i></div><div id="k4" hidden>Somewhere near here <i style="background:radial-gradient(#1D6D87aa,#1D6D8700 75%)"></i></div></div>
+<div id="key"><div id="kb" hidden>Sold as a new build <i style="background:#E89E0A"></i></div><div id="kg" hidden>Other home sold <i style="background:#787063"></i></div><div>In budget <canvas id="ramp" width="150" height="8"></canvas></div><div id="rlab"></div><div id="ko">Over budget <i style="background:#787063"></i></div><div id="ky">Sold in another year <i style="background:#B5AD9E"></i></div><div id="k2" hidden>Exact home <i style="background:#1C1B18"></i></div><div id="k3" hidden>On this street <i style="border:3px solid #1C1B18"></i></div><div id="k4" hidden>Somewhere near here <i style="background:radial-gradient(#1C1B18aa,#1C1B1800 75%)"></i></div></div>
 <section id="time"><button id="play" aria-label="Play the years"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></button><div id="tide" role="slider" tabindex="0" aria-label="Year" aria-valuemin="2010" aria-valuemax="2025"><svg></svg></div></section>
 <aside id="card" hidden aria-live="polite"></aside>
 <div id="lens" hidden></div><div id="lensinfo" hidden></div>
@@ -112,11 +113,11 @@ input[type=range]::-moz-range-thumb{width:23px;height:23px;border-radius:50%;bac
 const $=i=>document.getElementById(i), M=window.META, still=matchMedia('(prefers-reduced-motion: reduce)').matches, phone=()=>innerWidth<=760;
 const eur=k=>k>=995?'€'+(k/1000).toFixed(k<9950?2:1).replace(/\.?0+$/,'')+'m':'€'+Math.round(k)+'k';
 const full=v=>'€'+Math.round(v).toLocaleString('en-IE'), esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const RAMP=[[100,'#5DB5A4'],[250,'#2F9A95'],[400,'#1D6D87'],[575,'#413D87'],[800,'#872368'],[1200,'#C22548']];
+const RAMP=[[100,'#F0BE1E'],[250,'#EA9D1C'],[400,'#DB6F25'],[575,'#C03F35'],[800,'#8E1F49'],[1200,'#4E1233']];
 const hash=new URLSearchParams(location.hash.slice(1));
 let budget=Math.min(3000,Math.max(50,+hash.get('budget')||300)), year=Math.min(2025,Math.max(2010,+hash.get('year')||2025));
 let T=(year-2009)*12, playing=false, story=null, grow=0, D=null, gl=null, map, layer, soft=0;
-document.querySelector('meta[name=description]').content='See what your budget would have bought anywhere in Ireland, 2010 to 2025, from every home sale on the Property Price Register.';
+document.querySelector('meta[name=description]').content='See what your budget would have bought anywhere in Ireland, 2010 to 2025, from the Property Price Register.';
 
 // ---------- data ----------
 const script=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>no(Error(src));document.head.append(s)});
@@ -149,11 +150,11 @@ void main(){float price=a_s.x,t=a_s.y,lev=mod(a_s.z,8.),multi=step(8.,mod(a_s.z,
  float gone=step(a_next,u_T-.001);
  float ok=live*mix(step(price,u_budget),born,u_grow);
  vec3 c=u_ramp[0];for(int i=1;i<6;i++){c=mix(c,u_ramp[i],clamp((log(price+1.)-log(u_stop[i-1]))/(log(u_stop[i])-log(u_stop[i-1])),0.,1.));}
- c=mix(c,vec3(.89,.58,.0),u_grow); // watching an estate grow: new builds in mustard, everything else grey
+ c=mix(c,vec3(.91,.62,.04),u_grow); // watching an estate grow: new builds in mustard, everything else grey
  float near=smoothstep(12.,14.,u_z);
  // while the years move, sales ease in and out over a few months instead of blinking; at rest u_soft is 0
  float s=max(u_soft,.001),age=u_T-t,come=clamp(age/s,0.,1.),stay=min(come,max(u_grow,clamp((12.-age)/s+step(u_soft,.001),0.,1.))),lv=live*stay,k=ok*stay;
- vec3 grey=mix(vec3(.70,.75,.75),vec3(.42,.49,.51),lv);
+ vec3 grey=mix(vec3(.71,.68,.62),vec3(.47,.44,.39),lv);
  float far=1.-smoothstep(7.,12.,u_z);float a=mix(mix(mix(.42,.16,far),mix(.62,.42,far),lv),.92,k)*come;
  if(u_grow>.5&&(a_pos.x<u_box.x||a_pos.x>u_box.z||a_pos.y<u_box.y||a_pos.y>u_box.w))a*=.3; // keep the eye on the estate being told
  float sz=u_size*mix(mix(.68,.8,lv),1.3,k);
@@ -164,7 +165,7 @@ void main(){float price=a_s.x,t=a_s.y,lev=mod(a_s.z,8.),multi=step(8.,mod(a_s.z,
 const FS=`precision highp float;varying vec4 v_c;varying float v_kind,v_px,v_multi;uniform float u_near;
 void main(){float r=length(gl_PointCoord-.5)*v_px,R=v_px*.5-1.;float a=clamp(R-r+.5,0.,1.);vec3 c=v_c.rgb;
  if(v_kind>1.5){a=mix(a,pow(max(0.,1.-r/R),.9)*.95,u_near);}
- else{ if(v_kind>.5){float hole=1.-clamp(r-R*.42+.5,0.,1.);c=mix(c,vec3(.93,.95,.94),hole*u_near);}
+ else{ if(v_kind>.5){float hole=1.-clamp(r-R*.42+.5,0.,1.);c=mix(c,vec3(.98,.97,.94),hole*u_near);}
   if(v_multi>.01){float ring=clamp(1.-abs(r-R*.76)/max(1.,R*.09),0.,1.);c=mix(c,vec3(1.),ring*v_multi);}}
  a*=v_c.a;if(a<.01)discard;gl_FragColor=vec4(c*a,a);}`;
 function makeLayer(){let P,U={},B1,B2,B3;return{id:'homes',type:'custom',renderingMode:'2d',
@@ -187,19 +188,20 @@ function makeLayer(){let P,U={},B1,B2,B3;return{id:'homes',type:'custom',renderi
 
 // ---------- basemap: the relief posters' paper look ----------
 async function style(){
-  let s;try{s=await(await fetch('https://tiles.openfreemap.org/styles/positron')).json()}catch{return{version:8,sources:{},layers:[{id:'background',type:'background',paint:{'background-color':'#E8EBE9'}}]}}
+  let s;try{s=await(await fetch('https://tiles.openfreemap.org/styles/positron',{signal:AbortSignal.timeout?AbortSignal.timeout(7000):undefined})).json()}catch{return{version:8,glyphs:'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',sources:{},layers:[{id:'background',type:'background',paint:{'background-color':'#FAF7F1'}}]}}
   delete s.sources.ne2_shaded;
   s.sources.dem={type:'raster-dem',encoding:'terrarium',tileSize:256,maxzoom:12,tiles:['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],attribution:'Relief: Mapzen/AWS'};
   const out=[];for(const l of s.layers){if(l.source==='ne2_shaded'||/landcover_(ice|glac)|shield|boundary_3|dashline|label_country|label_state|path/.test(l.id))continue;l.paint=l.paint||{};
-   if(l.id==='background')l.paint={'background-color':'#EEF0EC'};
-   if(l.id==='water')l.paint={'fill-color':'#D0DCDE'};
-   if(/landuse_res/.test(l.id))l.paint={'fill-color':'#E3E6E2'};
-   if(/park|wood/.test(l.id))l.paint={'fill-color':'#DDE6DC','fill-opacity':.6};
-   if(l.type==='line'&&/highway|railway/.test(l.id)){l.paint['line-color']=/casing/.test(l.id)?'#D3D8D5':/railway/.test(l.id)?'#CBD1CF':'#FFFFFF';if(/major|motorway/.test(l.id))l.minzoom=Math.max(l.minzoom||0,9)}
-   if(l.type==='symbol'){l.paint['text-color']='#1B2A30';l.paint['text-halo-color']='#EEF0EC';l.paint['text-halo-width']=1.8;if(/water/.test(l.id))l.paint['text-color']='#5E7E88'}
+   if(l.id==='background')l.paint={'background-color':'#EDE8DC'};
+   if(l.id==='water')l.paint={'fill-color':'#FAF7F1'};
+   if(/landuse_res/.test(l.id))l.paint={'fill-color':'#E2DBCC'};
+   if(/building/.test(l.id)){l.paint['fill-color']='#DDD5C4';l.paint['fill-outline-color']='#CEC5B2'}
+   if(/park|wood/.test(l.id))l.paint={'fill-color':'#E3E2CF','fill-opacity':.6};
+   if(l.type==='line'&&/highway|railway/.test(l.id)){l.paint['line-color']=/casing/.test(l.id)?'#D8D0BF':/railway/.test(l.id)?'#CFC7B6':'#FFFFFF';if(/major|motorway/.test(l.id))l.minzoom=Math.max(l.minzoom||0,9)}
+   if(l.type==='symbol'){l.paint['text-color']='#1C1B18';l.paint['text-halo-color']='#F6F2E9';l.paint['text-halo-width']=1.8;if(/water/.test(l.id))l.paint['text-color']='#8A8272'}
    out.push(l);if(l.id==='water')out.push()}
   const i=out.findIndex(l=>l.type==='line');
-  out.splice(i,0,{id:'hills',type:'hillshade',source:'dem',paint:{'hillshade-exaggeration':['interpolate',['linear'],['zoom'],6,.55,12,.25,15,.05],'hillshade-shadow-color':'#8C9A9B','hillshade-highlight-color':'#FFFFFF','hillshade-accent-color':'#A9B5B4','hillshade-illumination-direction':315}});
+  out.splice(i,0,{id:'hills',type:'hillshade',source:'dem',paint:{'hillshade-exaggeration':['interpolate',['linear'],['zoom'],6,.55,12,.25,15,.05],'hillshade-shadow-color':'#A09681','hillshade-highlight-color':'#FFFFFF','hillshade-accent-color':'#C2B8A3','hillshade-illumination-direction':315}});
   // sea on top of the hill shading keeps the coast clean
   const w=out.splice(out.findIndex(l=>l.id==='water'),1)[0];out.splice(out.findIndex(l=>l.id==='hills')+1,0,w);
   s.layers=out;return s}
@@ -229,8 +231,8 @@ document.fonts.ready.then(()=>fit());$('amt').addEventListener('input',fit);
 function paint(){
   if(document.activeElement!==$('amt'))$('amt').value=eur(budget);fit();
   $('budget').value=toS(budget);$('budget').setAttribute('aria-valuetext',eur(budget));
-  $('budget').style.setProperty('--track',`linear-gradient(90deg,${RAMP.filter(r=>r[0]<budget).map(([k,c])=>`${c} ${Math.max(0,toS(k)/10)}%`).concat(`${colour(budget)} ${toS(budget)/10}%`,`#AEBBBB ${toS(budget)/10}%`,'#AEBBBB 100%').join(',')})`);
-  $('yr').textContent=year;answer();strip();key();const h=`#budget=${budget}&year=${year}`;clearTimeout(paint.t);paint.t=setTimeout(()=>{try{history.replaceState(0,'',h)}catch{}},300);map&&map.triggerRepaint();lensGo()}
+  $('budget').style.setProperty('--track',`linear-gradient(90deg,${RAMP.filter(r=>r[0]<budget).map(([k,c])=>`${c} ${Math.max(0,toS(k)/10)}%`).concat(`${colour(budget)} ${toS(budget)/10}%`,`#CFC8BA ${toS(budget)/10}%`,'#CFC8BA 100%').join(',')})`);
+  $('yr').textContent=year;answer();strip();key();const h=story?`#estate=${slug(story.n)}`:`#budget=${budget}&year=${year}`;clearTimeout(paint.t);paint.t=setTimeout(()=>{try{history.replaceState(0,'',h)}catch{}},300);map&&map.triggerRepaint();lensGo()}
 function colour(k){let i=RAMP.findIndex(r=>r[0]>k);if(i<0)return RAMP.at(-1)[1];if(!i)return RAMP[0][1];const[a,b]=[RAMP[i-1],RAMP[i]],t=Math.log(k/a[0])/Math.log(b[0]/a[0]);return'rgb('+[1,3,5].map(j=>Math.round(parseInt(a[1].slice(j,j+2),16)*(1-t)+parseInt(b[1].slice(j,j+2),16)*t))+')'}
 function key(){$('ramp').parentNode.hidden=$('rlab').hidden=$('ko').hidden=$('ky').hidden=!!story;$('kb').hidden=$('kg').hidden=!story;const c=$('ramp').getContext('2d');for(let x=0;x<150;x++){c.fillStyle=colour(100*(Math.max(budget,110)/100)**(x/149));c.fillRect(x,0,1,8)}$('rlab').textContent=`€100k to ${eur(Math.max(budget,110))}`}
 function strip(){
@@ -239,7 +241,7 @@ function strip(){
   const line='M'+vals.map(v=>v.map(n=>n.toFixed(1)).join(' ')).join('L');
   const yNow=Math.min(2025,Math.max(2010,T/12+2009)),px=X(yNow),i=Math.min(14,Math.floor(yNow-2010)),py=vals[i][1]+(vals[i+1][1]-vals[i][1])*(yNow-2010-i),gw=46,gx=Math.min(W-gw,Math.max(gw,px)),pct=Math.round(share(year,D.NC,budget)*100);
   for(let y=2010;y<2026;y++)if(W>620||y%3===1)a+=`<text x="${X(y)}" y="${H-6}" text-anchor="middle">${y}</text>`;
-  el.firstElementChild.innerHTML=`<path d="${line}L${X(2025)} ${b}L${X(2010)} ${b}Z" fill="#0F7C86" opacity=".28"/><path d="${line}" fill="none" stroke="#0B5C70" stroke-width="3" stroke-linejoin="round"/><line x1="0" x2="${W}" y1="${b}" y2="${b}" stroke="#1B2A30" stroke-width="1.5" opacity=".45"/><line x1="${px}" x2="${px}" y1="${b}" y2="${py}" stroke="#1B2A30" stroke-width="2"/><circle cx="${px}" cy="${py}" r="6" fill="#1B2A30" stroke="#E8EBE9" stroke-width="2.5"/><text class="v" x="${px}" y="${py-16}" text-anchor="${px>W-100?'end':px<100?'start':'middle'}">${story?story.by[year-2010].toLocaleString('en-IE')+' new homes by '+(year<2025?'the end of ':'late ')+year:touched||playing?pct+'% in budget nationally':'Drag to change the year'}</text>${a}<g id="grip" transform="translate(${gx.toFixed(1)} ${b+13})"><rect x="${-gw}" y="-15" width="${gw*2}" height="30" rx="15"/><text y="5.5" text-anchor="middle">${year}</text><path d="M-29 -5l-5 5 5 5" opacity="${year>2010?1:.3}"/><path d="M29 -5l5 5-5 5" opacity="${year<2025?1:.3}"/></g>`;
+  el.firstElementChild.innerHTML=`<path d="${line}L${X(2025)} ${b}L${X(2010)} ${b}Z" fill="#EAB31F" opacity=".55"/><path d="${line}" fill="none" stroke="#A3243F" stroke-width="3" stroke-linejoin="round"/><line x1="0" x2="${W}" y1="${b}" y2="${b}" stroke="#1C1B18" stroke-width="1.5" opacity=".45"/><line x1="${px}" x2="${px}" y1="${b}" y2="${py}" stroke="#1C1B18" stroke-width="2"/><circle cx="${px}" cy="${py}" r="6" fill="#1C1B18" stroke="#FAF7F1" stroke-width="2.5"/><text class="v" x="${px}" y="${py-16}" text-anchor="${px>W-100?'end':px<100?'start':'middle'}">${story?story.by[year-2010].toLocaleString('en-IE')+' new homes by '+(year<2025?'the end of ':'late ')+year:touched||playing?pct+'% in budget nationally':'Drag to change the year'}</text>${a}<g id="grip" transform="translate(${gx.toFixed(1)} ${b+13})"><rect x="${-gw}" y="-15" width="${gw*2}" height="30" rx="15"/><text y="5.5" text-anchor="middle">${year}</text><path d="M-29 -5l-5 5 5 5" opacity="${year>2010?1:.3}"/><path d="M29 -5l5 5-5 5" opacity="${year<2025?1:.3}"/></g>`;
   el.setAttribute('aria-valuenow',year);el.setAttribute('aria-valuetext',`${year}: ${Math.round(share(year,D.NC,budget)*100)}% in budget`)}
 
 // ---------- controls ----------
@@ -283,9 +285,9 @@ function lensDraw(){
 // ---------- cards ----------
 const card=$('card');function close(){if(story){clearTimeout(storyT);story=null;grow=0;if(year<2025||playing)toYear(2025);else paint()}card.hidden=true;card.innerHTML='';pin&&pin.remove()}
 let pin;function show(html){card.innerHTML='<button id="x" aria-label="Close">×</button>'+html;card.hidden=false;card.scrollTop=0;$('x').onclick=close}
-function mark(lng,lat){pin&&pin.remove();const e=document.createElement('div');e.style.cssText='width:30px;height:30px;border:4px solid #1B2A30;border-radius:50%;box-shadow:0 0 0 3px #fff;pointer-events:none';pin=new maplibregl.Marker({element:e}).setLngLat([lng,lat]).addTo(map)}
+function mark(lng,lat){pin&&pin.remove();const e=document.createElement('div');e.style.cssText='width:30px;height:30px;border:4px solid #1C1B18;border-radius:50%;box-shadow:0 0 0 3px #fff;pointer-events:none';pin=new maplibregl.Marker({element:e}).setLngLat([lng,lat]).addTo(map)}
 function spark(v,x0,x1,lab){const k=v.filter(p=>p[1]!=null);if(k.length<2)return'';const mx=Math.max(...k.map(p=>p[1]))*1.05,X=x=>8+(x-x0)/(x1-x0)*270,Y=y=>66-y/mx*48,a=k[0],b=k.at(-1);
- return`<svg viewBox="0 0 286 84" role="img" aria-label="${lab}"><line x1="8" x2="278" y1="66" y2="66" stroke="#B9C4C3"/><path d="M${k.map(p=>X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join('L')}" fill="none" stroke="#0B5C70" stroke-width="3" stroke-linejoin="round"/>${[a,b].map((p,i)=>`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="5" fill="#0B5C70"/><text x="${i?278:8}" y="${Math.max(11,Y(p[1])-10)}" text-anchor="${i?'end':'start'}" font-weight="700">${eur(p[1])}</text><text x="${i?278:8}" y="82" text-anchor="${i?'end':'start'}">${Math.floor(p[0])}</text>`).join('')}</svg>`}
+ return`<svg viewBox="0 0 286 84" role="img" aria-label="${lab}"><line x1="8" x2="278" y1="66" y2="66" stroke="#CFC8BA"/><path d="M${k.map(p=>X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join('L')}" fill="none" stroke="#A3243F" stroke-width="3" stroke-linejoin="round"/>${[a,b].map((p,i)=>`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="5" fill="#A3243F"/><text x="${i?278:8}" y="${Math.max(11,Y(p[1])-10)}" text-anchor="${i?'end':'start'}" font-weight="700">${eur(p[1])}</text><text x="${i?278:8}" y="82" text-anchor="${i?'end':'start'}">${Math.floor(p[0])}</text>`).join('')}</svg>`}
 const chunks={};window.__homes=(i,d)=>chunks[i]=d;
 const LEV=['','Placed within a few doors.','We know the street, not the exact house.','We know the estate or building, not the exact door.','We only know the townland, so this dot is a guess within it.','We only know the town, so this dot is a guess within it.'];
 const nice=a=>a===a.toUpperCase()?a.toLowerCase().replace(/(^|[\s(\-\/.])([a-zà-ÿ])/g,(m,p,c)=>p+c.toUpperCase()).replace(/\bCo\b/g,'Co.').replace(/\.\./g,'.'):a;
@@ -308,9 +310,10 @@ function openEstate(e){close();if(lens)$('lensbtn').click();stop();cancelAnimati
   const m=(x,y)=>{const q=maplibregl.MercatorCoordinate.fromLngLat([x,y]);return[q.x-M.cx,q.y-M.cy]};e.xy=[...m(e.box[0],e.box[3]),...m(e.box[2],e.box[1])];story=e;grow=1;touched=true;const from=(e.y-1-2009)*12;T=still?192:from;year=still?2025:e.y-1;paint();
   map.fitBounds([e.box.slice(0,2),e.box.slice(2)],{padding:phone()?{top:200,bottom:Math.min(innerHeight*.5,card.offsetHeight+20),left:16,right:16}:{top:60,bottom:140,left:innerWidth>1100?450:40,right:innerWidth>900?380:40},duration:still?0:2600,curve:1.5,maxZoom:15.6});
   if(!still)storyT=setTimeout(()=>run(from,192,Math.max(5000,(192-from)*75)),3300)}
+const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-');
 let eb=[];const nextEstate=()=>{if(!eb.length)eb=[...M.estates].sort(()=>Math.random()-.5);openEstate(eb.pop())};
 card.onclick=e=>{const d=e.target.dataset;if(d.p)openPlace(+d.p);else if('again'in d)openEstate(story);else if('next'in d)nextEstate()};
-const HOME=[[-10.6,51.35],[-5.9,55.4]],homePad=()=>phone()?{top:200,bottom:190,left:10,right:10}:{top:30,bottom:120,left:430,right:230};
+const HOME=[[-10.6,51.35],[-5.9,55.4]],homePad=()=>phone()?{top:195,bottom:232,left:10,right:10}:{top:30,bottom:120,left:430,right:230};
 const pad=()=>phone()?{top:190,bottom:210,left:20,right:20}:{top:60,bottom:130,left:450,right:60};
 function pick(e){
   const z=map.getZoom();if(z<10.5)return map.flyTo({center:e.lngLat,zoom:Math.min(z+3,12.5),duration:still?0:1100});
@@ -338,10 +341,11 @@ $('surprise').onclick=()=>{if(M.estates.length&&turn++%2===0)return nextEstate()
     map=new maplibregl.Map({container:'map',style:st,bounds:HOME,fitBoundsOptions:{padding:homePad()},minZoom:4.5,maxZoom:18.5,dragRotate:false,pitchWithRotate:false,attributionControl:false});
     window.map=map;map.touchZoomRotate.disableRotation();
     map.addControl(new maplibregl.AttributionControl({compact:true,customAttribution:'Sales: Property Price Register. Locations: OpenStreetMap, National Planning Applications, National Building Control Office (CC BY 4.0)'}),phone()?'top-right':'bottom-right');
-    map.on('load',()=>{
+    map.once('style.load',()=>{ // not 'load': that waits for every background tile
       const lab=map.getStyle().layers.find(l=>l.type==='symbol');map.addLayer(makeLayer(),lab&&lab.id);
       paint();$('load').classList.add('off');document.querySelector('.maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show');
-      if(!still&&!location.hash.includes('budget'))setTimeout(nudge,1200);
+      const es=M.estates.find(e=>slug(e.n)===hash.get('estate'));if(es)setTimeout(()=>openEstate(es),600);
+      else if(!still&&!location.hash.includes('budget'))setTimeout(nudge,1200);
       window.ready=true});
     map.on('click',pick);map.on('moveend',()=>{if(!playing)answer()});map.on('mousemove',e=>{if(lens){lp=[e.point.x,e.point.y];lensGo()}});
     map.on('move',()=>{if(lens){if(matchMedia('(hover: none)').matches)lp=[innerWidth/2,innerHeight/2];lensGo()}});

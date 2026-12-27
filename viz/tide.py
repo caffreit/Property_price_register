@@ -104,8 +104,8 @@ class Painter:
         d.rounded_rectangle([60, 262, 420, 404], 10, fill=YELLOW); T(240, 333, str(yr), 136, 800, True, an="mm")
         T(60, 422, f"{share * 100:.0f}% of homes", 34, 650); T(60, 464, "in budget", 34, 450)
         self.line(im, t, share)
-        T(60, 1290, "Prices as paid, not adjusted for inflation; VAT added to new builds.", 21, fill=MUTED)
-        T(60, 1318, f"{self.n:,} sales, Property Price Register. Relief: Copernicus DEM. Northern Ireland has its own register.", 21, fill=MUTED)
+        T(60, 1290, "Prices as paid, not adjusted for inflation; VAT added to new builds. Northern Ireland has its own register.", 21, fill=MUTED)
+        T(60, 1318, f"{self.n:,} sales, Property Price Register; OpenStreetMap; planning register; NBCO. Relief: Copernicus.", 21, fill=MUTED)
         return im
 
     def line(self, im, t, share):

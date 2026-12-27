@@ -57,7 +57,7 @@ def poster(src, name):
     n = json.load(open(src.rsplit("/", 1)[0] + "/meta.json"))["n"]
     t((180, 3430), "The higher the ground, the dearer the homes. Height starts at €250,000; contour lines every €50,000.", 54, 500)
     t((180, 3510), "Labels show the typical price at each marker. Bare ground had too few sales to count.", 54)
-    t((180, 3605), f"{n:,} full-price sales, 2024 and 2025. Source: Property Price Register; locations from OpenStreetMap and planning data.", 42, fill=MUTED)
+    t((180, 3605), f"{n:,} full-price sales, 2024 and 2025. Property Price Register; locations: OpenStreetMap, planning register, National Building Control Office.", 42, fill=MUTED)
     out = ROOT / "plots/posters" / name
     im.save(f"{out}.png", dpi=(300, 300)); im.resize((1440, 1800), Image.Resampling.LANCZOS).save(f"{out}_share.jpg", quality=92)
 
