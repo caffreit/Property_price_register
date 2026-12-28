@@ -558,17 +558,17 @@ def saving_rates():
 
 
 @card(["Who does the saving?"], lambda s: (lambda v: [f"For every €100 of income, the richest fifth of households saved €{v[4]:.0f}.", f"The poorest fifth spent €{-v[0]:.0f} more than came in."])(saving_rates()),
-      ["One coin is €1 of every €100 of income after tax and benefits. Red is spending beyond that income, which can", "come from savings, loans or family. Households are ranked by income, adjusted for size. Experimental", "estimates. CSO Household Distributional Accounts 2023, a Frontier Series release."])
+      ["Each layer is €1 of every €100 of income after tax and benefits. Red is spending beyond that income, which", "can come from savings, loans or family. Households are ranked by income, adjusted for size. Experimental", "estimates. CSO Household Distributional Accounts 2023, a Frontier Series release."])
 def who_saves(s, d, T):
     v = saving_rates(); print(v); zero, t, w = 572, 5.9, 130
     for i, (r, a) in enumerate(zip(v, FIFTHS)):
         x, n = 70 + i * 202, round(abs(r)); hot = i in (0, 4); z = 44 if hot else 32
         if r > 0:
-            top = coins(d, x, zero, w, n, t); T(x + w / 2, top - 10, f"€{n} saved" if i == 4 else f"€{n}", z, 700, an="ms"); T(x + w / 2, zero + 20, a, 28, 700 if hot else 500, an="ma"); T(x + w / 2, zero + 52, "fifth", 28, 700 if hot else 500, an="ma")
+            top = coins(d, x, zero, w, n, t); T(x + w if i == 4 else x + w / 2, top - 10, f"€{n} saved" if i == 4 else f"€{n}", z, 700, an="rs" if i == 4 else "ms"); T(x + w / 2, zero + 20, a, 28, 700 if hot else 500, an="ma"); T(x + w / 2, zero + 52, "fifth", 28, 700 if hot else 500, an="ma")
         else:
             d.rounded_rectangle(R(x, zero + 3, x + w, zero + 3 + n * t), 4 * Q, fill=GARNET)
             for j in range(1, n): d.line(R(x, zero + 3 + j * t, x + w, zero + 3 + j * t), fill=PAPER, width=Q)
-            T(x + w / 2, zero + 16 + n * t, f"€{n} over" if i == 0 else f"€{n}", z, 700, an="ma"); T(x + w / 2, zero - 52, a, 28, 700 if hot else 500, an="ms"); T(x + w / 2, zero - 20, "fifth", 28, 700 if hot else 500, an="ms")
+            T(x if i == 0 else x + w / 2, zero + 16 + n * t, f"€{n} overspent" if i == 0 else f"€{n}", z, 700, an="la" if i == 0 else "ma"); T(x + w / 2, zero - 52, a, 28, 700 if hot else 500, an="ms"); T(x + w / 2, zero - 20, "fifth", 28, 700 if hot else 500, an="ms")
     ground(d, zero)
 
 
@@ -602,7 +602,7 @@ def handed_down():
 
 
 @card(["Wealth runs in the family"], lambda s: (lambda h: [f"{h.received_pct.iloc[4]}% of the wealthiest fifth had inherited or been given wealth.", f"In the least wealthy fifth, it was {h.received_pct.iloc[0]}%, and far smaller sums."])(handed_down()),
-      ["One envelope is a tenth of the households in that group. Amounts are the median for those who got something.", "What was handed down counts towards wealth, and older households have had longer to inherit.", "CSO Intergenerational Transfer of Wealth 2020, table ITW14."])
+      ["One envelope is a tenth of the households in that fifth. Amounts are the median for those who got any.", "What was handed down counts towards wealth, and older households have had longer to inherit.", "CSO Intergenerational Transfer of Wealth 2020, table ITW14."])
 def handed_on(s, d, T):
     h = handed_down(); print(h); base = 800
     for i, r in h.iterrows():
@@ -619,7 +619,7 @@ def owned():
     v = np.array([a.housing, a.business_assets, a.life_insurance_private_pensions, a.shares_funds_companies + a.bonds + a.other_insurance, a.deposits]); return to_100(v / a.total_assets * 100)
 
 
-@card(["Rich on paper"], lambda s: (lambda v: [f"Of every €100 Irish households own, €{v[4]} is in the bank.", f"€{v[0]} is in bricks and mortar."])(owned()),
+@card(["Rich on paper"], lambda s: (lambda v: [f"Of every €100 Irish households own, €{v[4]} is in the bank.", f"€{v[0]} is in homes."])(owned()),
       ["One symbol is €1 of every €100 owned, before debts. Homes include the land under them and second homes.", "Cash, workplace pensions and the State pension are not counted.", "ECB Distributional Wealth Accounts, second quarter of 2026."])
 def on_paper(s, d, T):
     v = owned(); print(v); base, bw, bh = 915, 52, 61; kind = np.repeat(range(5), v); e = np.cumsum(v)
@@ -629,7 +629,7 @@ def on_paper(s, d, T):
         else: d.ellipse(R(x + 1, y - 46, x + 47, y), fill=SUN if c == 4 else SAND, outline=INK if c == 4 else None, width=2 * Q); T(x + 24, y - 23, "€", 26, 700, fill=INK if c == 4 else MUTED, an="mm")
     for c, (n, name) in enumerate(zip(v, ("Homes", "Farm and business assets", "Life cover, own pensions", "Shares, funds, companies", "In the bank"))):
         y = base - 23 - ((e[c] - n / 2) / 10 - .5) * bh; hot = c in (0, 4)
-        T(604, y, f"€{n}", 44 if hot else 30, 700, an="lm"); T(604 + (92 if hot else 66), y, name, 34 if hot else 27, 700 if hot else 500, an="lm")
+        T(604, y, f"€{n}", 44 if hot else 30, 700, an="lm"); T(604 + (106 if hot else 66), y, name, 34 if hot else 27, 700 if hot else 500, an="lm")
 
 
 def lifted():
@@ -639,7 +639,7 @@ def lifted():
     up = (w["2025-Q4"] - w["2013-Q4"]) / 1e3; return n.sum() / 1e3, up - n.sum() / 1e3
 
 
-@card(["Most of it", "wasn’t saved up"], lambda s: (lambda a, b: [f"Irish households got €{a + b:.0f} billion richer between 2013 and 2025.", f"Saving explains about €{round(a / (a + b) * 5)} in every €5. Most of the rest is dearer homes."])(*lifted()),
+@card(["Most of it", "wasn’t saved up"], lambda s: (lambda a, b: [f"Irish households got €{a + b:.0f} billion richer between 2013 and 2025.", f"Saving explains about €{round(a / (a + b) * 5)} in €5. The rest is mostly dearer homes."])(*lifted()),
       ["One coin is €10 billion of net wealth, not adjusted for inflation. Saving is net of wear and tear on homes.", "The rest is what saving can’t explain, not a direct measure. Workplace pensions are not in the wealth total.", "ECB Distributional Wealth Accounts, ends of 2013 and 2025; CSO table ISA04, 2014 to 2025."])
 def not_saved(s, d, T):
     a, b = lifted(); print(a, b, a / (a + b)); base = 868
@@ -656,7 +656,7 @@ def one_pay(s):
     q["loan"] = np.minimum(q.price * .9, q.wage * 4); q["cash"] = q.price - q.loan; return q
 
 
-@card(["One wage won’t do it"], lambda s: (lambda q: ["Buying the middle-priced home alone, on an average full-time wage, took", f"{k(q.cash[2013])} of your own money in 2013. In 2025 it took {k(q.cash[2025])}."])(one_pay(s)),
+@card(["One wage won’t do it"], lambda s: (lambda q: [f"In 2013, one average full-time earner needed {k(q.cash[2013])} in cash", f"to buy the middle-priced home. In 2025, they needed {k(q.cash[2025])}."])(one_pay(s)),
       ["One brick is €5,000. The loan is 4 times gross pay or 90% of the price, whichever is less: today’s usual", "first-time buyer limits, applied to every year. Some get more. Before fees, not adjusted for inflation.", f"{SRC}; CSO table EHA05, full-time earnings; Central Bank of Ireland."])
 def one_wage(s, d, T):
     q = one_pay(s); print(q.round(0)); base, bw, bh, per = 862, 48, 31, 5
@@ -664,7 +664,7 @@ def one_wage(s, d, T):
         r = q.loc[y]; x0 = 66 + j * 330; n, m = round(r.price / 5e3), round(r.loan / 5e3); rows = -(-n // per)
         for i in range(n):
             x, yy = x0 + i % per * bw, base - (i // per + 1) * bh; d.rounded_rectangle(R(x, yy + 2, x + bw - 3, yy + bh - 1), 3 * Q, fill=INK if i < m else SUN)
-        T(x0, base - rows * bh - 14, f"{k(r.cash)} cash", 40 if j == 2 else 32, 700, an="ls"); T(x0 + per * bw / 2 - 1, base - m / per * bh / 2, f"{k(r.loan)} loan", 30, 700, fill=PAPER, an="mm")
+        T(x0, base - rows * bh - 14, f"{k(r.cash)} cash", 40 if j == 2 else 32, 700, an="ls"); c = base - (m // per // 2 + .5) * bh; d.rectangle(R(x0 + 30, c - bh / 2 - 1, x0 + per * bw - 33, c + bh / 2 + 1), fill=INK); T(x0 + per * bw / 2 - 1, c, f"{k(r.loan)} loan", 30, 700, fill=PAPER, an="mm")
         T(x0, base + 12, str(y), 34, 800, True); T(x0 + per * bw - 3, base + 20, f"{k(r.price)} home", 22, 500, fill=MUTED, an="ra")
     ground(d, base)
 
