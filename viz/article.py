@@ -499,6 +499,176 @@ def waves(s, d, T):
     T(136, 412, "Dear", 26, 700, an="rm"); T(136, 628, "Middle", 26, 500, an="rm"); T(136, 844, "Cheap", 26, 700, an="rm"); T(148, 912, "% change on the year before", 22, 500, fill=MUTED)
 
 
+def annuity(rate, months):
+    """How much loan €1 a month repays."""
+    r = rate / 1200; return (1 - (1 + r) ** -months) / r
+
+
+@card(["Same payment,", "twice the loan"], lambda s: (lambda m: [f"In 1980, €1,000 a month repaid a loan of {k(1000 * annuity(m.initialRatePct[1980], 300))}.", f"In 2024, it repaid {k(1000 * annuity(m.initialRatePct[2024], 300))}. Prices climbed too."])(mortgage()),
+      ["House height is the loan. 25-year mortgage at 14% interest in 1980 and 4% in 2024, not adjusted for inflation.", "Lower rates are one reason prices outran pay, not the only one. CSO, Central Bank, author’s model."])
+def same_payment(s, d, T):
+    m = mortgage(); base = 800; print(m.priceToWage[[1980, 2024]])
+    for j, y in enumerate((1980, 2024)):
+        x0 = 63 + j * 500; v = 1000 * annuity(m.initialRatePct[y], 300); h = v / 186_500 * 400; print(y, v)
+        top = coins(d, x0, base, 110, 10, 11); T(x0 + 55, top - 10, "€1,000", 28, 700, an="ms"); T(x0 + 55, base + 14, "a month", 24, 500, an="ma")
+        house(d, x0 + 160, base, 230, h, GARNET if j else INK, SUN, detail=False); T(x0 + 275, base - h * .28, k(v), 46, 700, fill=PAPER, an="mm")
+        T(x0 + 275, base + 14, str(y), 34, 800, True, an="ma"); T(x0, base + 74, f"Average home: {m.priceToWage[y]:.1f} years’ pay", 26, 700)
+    ground(d, base)
+
+
+def dublin_rent(s):
+    q = pd.DataFrame(dict(rent=pd.read_csv(DATA / "rtb_dublin_rent_ria02.csv").set_index("year").rent, price=s[s.County == "Dublin"].groupby("year").paid.median(), rate=mortgage().initialRatePct)).dropna()
+    q["mortgage"] = [.9 * p / annuity(r, 360) for p, r in zip(q.price, q.rate)]; return q.loc[2010:]
+
+
+@card(["The rent was dearer", "than the mortgage"], lambda s: (lambda r: [f"In 2019, average Dublin rent was €{r.rent:,.0f} a month. The mortgage on a", f"middle-priced Dublin home was €{r.mortgage:,.0f}, if you had the {k(r.price * .1)} deposit."])(dublin_rent(s).loc[2019]),
+      ["Mortgage: 90% of that year’s median price over 30 years at that year’s average new rate. Owners also pay for", "upkeep and insurance, and rented homes differ from sold ones. Rent is the average of registered tenancies.", f"RTB via CSO table RIA02; {SRC}; Central Bank of Ireland."])
+def rent_gap(s, d, T):
+    q = dublin_rent(s); print(q.round(0)); X = lambda y: 90 + (y - 2010) * 53; Y = lambda v: 860 - v / 2200 * 500; yr = q.index.to_numpy(); fine = np.linspace(yr[0], yr[-1], 1401); a, b = (np.interp(fine, yr, q[c]) for c in ("rent", "mortgage"))
+    for i in range(1400):
+        if a[i] > b[i]: d.polygon(R(X(fine[i]), Y(a[i]), X(fine[i + 1]) + .3, Y(a[i + 1]), X(fine[i + 1]) + .3, Y(b[i + 1]), X(fine[i]), Y(b[i])), fill=GARNET)
+    for c, w in (("rent", 7), ("mortgage", 4)): d.line([z for y, v in q[c].items() for z in R(X(y), Y(v))], fill=INK, width=w * Q, joint="curve")
+    T(X(2018) - 14, Y(q.rent[2018]) - 22, "Rent", 30, 700, an="rs"); T(X(2019), Y(q.mortgage[2019]) + 20, "Mortgage", 30, 500, an="ma")
+    x = X(2024); d.ellipse(R(x - 10, Y(q.rent[2024]) - 10, x + 10, Y(q.rent[2024]) + 10), fill=INK); T(x + 20, Y(q.rent[2024]) - 16, "Level in 2024", 26, 700, an="lm"); T(x + 20, Y(q.rent[2024]) + 16, f"€{q.rent[2024]:,.0f}", 26, 500, an="lm")
+    ground(d, 860, 80, x + 10)
+    for y in (2010, 2013, 2019, 2024): T(X(y), 872, str(y), 24, 500, an="ma")
+
+
+def rail():
+    r = pd.read_csv(DATA / "rail_E109.csv").dropna(subset=["stop", "actual"]); r = r[(r.scheduled != "00:00:00") & r.type.isin(["S", "D"])]
+    r["late"] = (pd.to_timedelta(r.actual) - pd.to_timedelta(r.scheduled)).dt.total_seconds() / 60; return r.groupby(["order", "stop"]).late.agg(["median", "size"]).reset_index(level=0, drop=True)
+
+
+@card(["Held up at Connolly"], lambda s: (lambda m: ["The 10:00 DART from Howth loses most time just before Connolly:", f"{m['Clontarf Road']:.1f} minutes late at Clontarf Road, {m['Dublin Connolly']:.1f} one stop later."])(rail()["median"]),
+      ["Median minutes late on arrival, for one train (E109) on weekdays, September to November 2026.", "One train is a sample, not a verdict on the line. Irish Rail realtime feed."], 1350)
+def connolly(s, d, T):
+    g = rail(); print(g.round(1)); per = 95; assert g["median"].diff().idxmax() == "Dublin Connolly"
+    for i, (n, r) in enumerate(g.iterrows()):
+        y = 300 + i * 32.5; v = max(r["median"], 0); hot = n == "Dublin Connolly"; T(330, y, n.replace("Dublin Connolly", "Connolly").replace("Dublin Pearse", "Pearse"), 24, 700 if hot else 500, an="rm")
+        d.rectangle(R(357, y - 17, 361, y + 17), fill=INK); d.ellipse(R(350, y - 9, 368, y + 9), fill=PAPER, outline=INK, width=4 * Q)
+        if v * per > 4: d.rounded_rectangle(R(382, y - 12, 382 + v * per, y + 12), 4 * Q, fill=GARNET)
+        T(390 + v * per, y, f"{r['median']:.1f} min".replace("-0.0", "0.0").replace("-", "−"), 22, 700 if hot else 500, an="lm")
+
+
+FIFTHS = ("Poorest", "Second", "Middle", "Fourth", "Richest")
+
+
+def saving_rates():
+    return pd.read_csv(DATA / "cso_saving_by_income_hda2023.csv").saving_rate_pct.to_numpy()
+
+
+@card(["Who does the saving?"], lambda s: (lambda v: [f"For every €100 of income, the richest fifth of households saved €{v[4]:.0f}.", f"The poorest fifth spent €{-v[0]:.0f} more than came in."])(saving_rates()),
+      ["One coin is €1 of every €100 of income after tax and benefits. Red is spending beyond that income, which can", "come from savings, loans or family. Households are ranked by income, adjusted for size. Experimental", "estimates. CSO Household Distributional Accounts 2023, a Frontier Series release."])
+def who_saves(s, d, T):
+    v = saving_rates(); print(v); zero, t, w = 572, 5.9, 130
+    for i, (r, a) in enumerate(zip(v, FIFTHS)):
+        x, n = 70 + i * 202, round(abs(r)); hot = i in (0, 4); z = 44 if hot else 32
+        if r > 0:
+            top = coins(d, x, zero, w, n, t); T(x + w / 2, top - 10, f"€{n} saved" if i == 4 else f"€{n}", z, 700, an="ms"); T(x + w / 2, zero + 20, a, 28, 700 if hot else 500, an="ma"); T(x + w / 2, zero + 52, "fifth", 28, 700 if hot else 500, an="ma")
+        else:
+            d.rounded_rectangle(R(x, zero + 3, x + w, zero + 3 + n * t), 4 * Q, fill=GARNET)
+            for j in range(1, n): d.line(R(x, zero + 3 + j * t, x + w, zero + 3 + j * t), fill=PAPER, width=Q)
+            T(x + w / 2, zero + 16 + n * t, f"€{n} over" if i == 0 else f"€{n}", z, 700, an="ma"); T(x + w / 2, zero - 52, a, 28, 700 if hot else 500, an="ms"); T(x + w / 2, zero - 20, "fifth", 28, 700 if hot else 500, an="ms")
+    ground(d, zero)
+
+
+def runway(year=2025):
+    """Share of households whose savings last at least 0, 3, 6 and 12 months, by tenure."""
+    r = pd.read_csv(DATA / "cso_savings_runway_sia151.csv"); r = r[r.year == year].pivot(index="lasts", columns="tenure", values="pct")
+    r = r.loc[["Less than 3 months", "3 months or more but less than 6 months", "6 months or more but less than 12 months", "12 months or more"]]
+    return (r[::-1].cumsum()[::-1] / r.sum() * 100).to_numpy().T
+
+
+@card(["If the pay stopped"], lambda s: (lambda o, r: [f"After three months, {o[1]:.0f}% of owners could still live off savings.", f"Among renters, only {r[1]:.0f}% could."])(*runway()),
+      ["One house is 5% of households. It stays lit while savings alone could keep up the same standard of living.", "Households’ own estimates. Renters include people living rent-free.", "CSO Survey on Income and Living Conditions 2025, table SIA151."])
+def pay_stops(s, d, T):
+    g = runway(); print(g)
+    for j, (v, name) in enumerate(zip(g, ("Owners", "Renters"))):
+        x0 = 185 + j * 435; T(x0, 268, name, 36, 800, True)
+        for i, p in enumerate(v):
+            y = 392 + i * 142; n = round(p / 5)
+            for q in range(20): house(d, x0 + q % 10 * 34, y + q // 10 * 40, 26, 32, INK if q < n else SAND, SUN if q < n else PAPER, detail=q < n)
+            if i: T(x0 + 344, y + 6, f"{p:.0f}%", 32, 700, an="lm")
+            if not j: T(63, y - 11, ("Payday", "After 3", "After 6", "After 12")[i], 28, 700, an="lm"); T(63, y + 21, "stops" if i == 0 else "months", 28, 500, an="lm")
+
+
+def envelope(d, x, y, w, h, on):
+    d.rounded_rectangle(R(x, y, x + w, y + h), 4 * Q, fill=SUN if on else SAND, outline=INK if on else None, width=2 * Q)
+    d.line(R(x + 2, y + 2, x + w / 2, y + h * .58, x + w - 2, y + 2), fill=INK if on else PAPER, width=2 * Q, joint="curve")
+
+
+def handed_down():
+    return pd.read_csv(DATA / "cso_inheritance_itw14.csv")
+
+
+@card(["Wealth runs in the family"], lambda s: (lambda h: [f"{h.received_pct.iloc[4]}% of the wealthiest fifth had inherited or been given wealth.", f"In the least wealthy fifth, it was {h.received_pct.iloc[0]}%, and far smaller sums."])(handed_down()),
+      ["One envelope is a tenth of the households in that group. Amounts are the median for those who got something.", "What was handed down counts towards wealth, and older households have had longer to inherit.", "CSO Intergenerational Transfer of Wealth 2020, table ITW14."])
+def handed_on(s, d, T):
+    h = handed_down(); print(h); base = 800
+    for i, r in h.iterrows():
+        x, w, n = 66 + i * 198, 150, round(r.received_pct / 10); hot = i in (0, 4)
+        for j in range(10): envelope(d, x + 18, base - (j + 1) * 45, w - 36, 38, j < n)
+        T(x + w / 2, base - 462, f"{r.received_pct}%", 42 if hot else 32, 700, an="ms")
+        T(x + w / 2, base + 12, ("Least", "Second", "Middle", "Fourth", "Most")[i] + (" wealth" if hot else ""), 25, 700 if hot else 500, an="ma"); T(x + w / 2, base + 50, f"€{r.median_eur:,}", 32, 700, an="ma")
+    T(540, base + 94, "typical amount received", 22, 500, fill=MUTED, an="ma")
+
+
+def owned():
+    """Euros of every 100 owned, before debts: homes, business assets, life cover and private pensions, shares and the rest, deposits."""
+    a = pd.read_csv(DATA / "ecb_household_assets_2026q2.csv"); a = a[a.group == "all"].set_index("item").eur_million
+    v = np.array([a.housing, a.business_assets, a.life_insurance_private_pensions, a.shares_funds_companies + a.bonds + a.other_insurance, a.deposits]); return to_100(v / a.total_assets * 100)
+
+
+@card(["Rich on paper"], lambda s: (lambda v: [f"Of every €100 Irish households own, €{v[4]} is in the bank.", f"€{v[0]} is in bricks and mortar."])(owned()),
+      ["One symbol is €1 of every €100 owned, before debts. Homes include the land under them and second homes.", "Cash, workplace pensions and the State pension are not counted.", "ECB Distributional Wealth Accounts, second quarter of 2026."])
+def on_paper(s, d, T):
+    v = owned(); print(v); base, bw, bh = 915, 52, 61; kind = np.repeat(range(5), v); e = np.cumsum(v)
+    for i, c in enumerate(kind):
+        x, y = 66 + i % 10 * bw, base - i // 10 * bh
+        if c == 0: house(d, x + 4, y, 38, 46, INK, PAPER)
+        else: d.ellipse(R(x + 1, y - 46, x + 47, y), fill=SUN if c == 4 else SAND, outline=INK if c == 4 else None, width=2 * Q); T(x + 24, y - 23, "€", 26, 700, fill=INK if c == 4 else MUTED, an="mm")
+    for c, (n, name) in enumerate(zip(v, ("Homes", "Farm and business assets", "Life cover, own pensions", "Shares, funds, companies", "In the bank"))):
+        y = base - 23 - ((e[c] - n / 2) / 10 - .5) * bh; hot = c in (0, 4)
+        T(604, y, f"€{n}", 44 if hot else 30, 700, an="lm"); T(604 + (92 if hot else 66), y, name, 34 if hot else 27, 700 if hot else 500, an="lm")
+
+
+def lifted():
+    """Rise in net wealth from the end of 2013 to the end of 2025, split into net saving and everything else, in € billion."""
+    w = pd.read_csv(DATA / "ecb_household_wealth_ie.csv"); w = w[(w["item"] == "net_wealth") & (w.group == "all")].set_index("quarter").eur_million
+    n = pd.read_csv(DATA / "cso_net_saving_isa04.csv").set_index("year").net_saving_eur_million.loc[2014:2025]; assert len(n) == 12
+    up = (w["2025-Q4"] - w["2013-Q4"]) / 1e3; return n.sum() / 1e3, up - n.sum() / 1e3
+
+
+@card(["Most of it", "wasn’t saved up"], lambda s: (lambda a, b: [f"Irish households got €{a + b:.0f} billion richer between 2013 and 2025.", f"Saving explains about €{round(a / (a + b) * 5)} in every €5. Most of the rest is dearer homes."])(*lifted()),
+      ["One coin is €10 billion of net wealth, not adjusted for inflation. Saving is net of wear and tear on homes.", "The rest is what saving can’t explain, not a direct measure. Workplace pensions are not in the wealth total.", "ECB Distributional Wealth Accounts, ends of 2013 and 2025; CSO table ISA04, 2014 to 2025."])
+def not_saved(s, d, T):
+    a, b = lifted(); print(a, b, a / (a + b)); base = 868
+    for x, v, l in ((150, a, "Money saved"), (600, b, "Rising prices and the rest")):
+        top = coins(d, x, base, 230, round(v / 10), 5.6)
+        if x > 200: T(x - 24, top + 40, f"€{v:.0f}bn", 56, 700, an="rm")
+        else: T(x + 115, top - 12, f"€{v:.0f}bn", 56, 700, an="ms")
+        T(x + 115, base + 14, l, 28, 700, an="ma")
+
+
+def one_pay(s):
+    """Cash one average full-time earner needs for the middle-priced home, under today's lending limits."""
+    q = pd.DataFrame(dict(price=s.groupby("year").paid.median(), wage=pd.read_csv(DATA / "cso_fulltime_earnings_eha05.csv").set_index("year").fulltime_annual_earnings_eur)).dropna()
+    q["loan"] = np.minimum(q.price * .9, q.wage * 4); q["cash"] = q.price - q.loan; return q
+
+
+@card(["One wage won’t do it"], lambda s: (lambda q: ["Buying the middle-priced home alone, on an average full-time wage, took", f"{k(q.cash[2013])} of your own money in 2013. In 2025 it took {k(q.cash[2025])}."])(one_pay(s)),
+      ["One brick is €5,000. The loan is 4 times gross pay or 90% of the price, whichever is less: today’s usual", "first-time buyer limits, applied to every year. Some get more. Before fees, not adjusted for inflation.", f"{SRC}; CSO table EHA05, full-time earnings; Central Bank of Ireland."])
+def one_wage(s, d, T):
+    q = one_pay(s); print(q.round(0)); base, bw, bh, per = 862, 48, 31, 5
+    for j, y in enumerate((2013, 2019, 2025)):
+        r = q.loc[y]; x0 = 66 + j * 330; n, m = round(r.price / 5e3), round(r.loan / 5e3); rows = -(-n // per)
+        for i in range(n):
+            x, yy = x0 + i % per * bw, base - (i // per + 1) * bh; d.rounded_rectangle(R(x, yy + 2, x + bw - 3, yy + bh - 1), 3 * Q, fill=INK if i < m else SUN)
+        T(x0, base - rows * bh - 14, f"{k(r.cash)} cash", 40 if j == 2 else 32, 700, an="ls"); T(x0 + per * bw / 2 - 1, base - m / per * bh / 2, f"{k(r.loan)} loan", 30, 700, fill=PAPER, an="mm")
+        T(x0, base + 12, str(y), 34, 800, True); T(x0 + per * bw - 3, base + 20, f"{k(r.price)} home", 22, 500, fill=MUTED, an="ra")
+    ground(d, base)
+
+
 def main():
     a = add_property_id(load_ppr_data(ROOT / "PPR-ALL/PPR-ALL.csv")); a["year"] = a.date_of_sale.dt.year
     s = a[(a["Not Full Market Price"] == "No") & ~a.is_multi & a.paid.between(5_000, 2e7)].copy()
